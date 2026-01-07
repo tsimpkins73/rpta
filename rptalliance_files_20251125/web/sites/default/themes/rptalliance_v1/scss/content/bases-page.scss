@@ -1,0 +1,964 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+body {
+
+  .field-item a {
+    color: $red;
+  }
+
+  //paragraph
+  .paragraph--type-wide-image-with-centered-text {
+    position: relative;
+
+    .field-type-image {
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100% !important;
+      }
+    }
+
+    .field-type-text-long {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 48%;
+
+      @media (max-width: ($mediumDesktop - 1px)) {
+        max-width: 100%;
+        width: 60%;
+      }
+
+      @media (max-width: ($tablet - 1px)) {
+        width: 75%;
+      }
+
+      @media (max-width: ($mobile - 1px)) {
+        width: 90%;
+        top: 45%;
+      }
+
+      h1, h2, h3, h4, h5, h6, p {
+        color: white;
+        text-align: center;
+      }
+
+    }
+
+    .field-type-link {
+      position: absolute;
+      top: 65%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 0px;
+      border-radius: 5px;
+
+      @media (max-width: ($smallDesktop - 1px)) {
+        top: 70%;
+      }
+
+      @media (max-width: ($tablet - 1px)) {
+        top: 75%;
+      }
+
+      a {
+        @include custom-button();
+        color: white;
+        border-color: $white;
+      }
+    }
+  }
+
+  .paragraph--type-left-image-and-right-text, .paragraph--type-left-text-and-right-image {
+    display: flex;
+    height: 70%;
+
+    @media (max-width: ($tablet - 1px)) {
+      flex-direction: column;
+    }
+
+    > div {
+      width: 50%;
+
+      @media (max-width: ($tablet - 1px)) {
+        width: 100%;
+        //height: 50vh;
+      }
+
+    }
+  }
+
+  .paragraph--type-left-image-and-right-text {
+    @media (max-width: ($tablet - 1px)) {
+      margin-bottom: 15%;
+    }
+    @media (max-width: ($mobile - 1px)) {
+      margin-bottom: 0;
+    }
+
+    .left {
+      @media (max-width: ($tablet - 1px)) {
+        order: 2;
+        margin-bottom: 10%;
+      }
+
+      @media (max-width: (900px - 1px)) {
+        margin-bottom: 4%;
+      }
+
+      @media (max-width: ($phablet - 1px)) {
+        margin-bottom: 0;
+      }
+
+      .field-type-image {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+
+        .field-items {
+          height: 100%;
+
+          .field-item {
+            height: 100%;
+
+            &.parallax-enabled img {
+              @include scale(1.25);
+              transform-origin: bottom;
+            }
+
+            img {
+              width: 100%;
+              height: 100% !important;
+              object-fit: cover;
+            }
+          }
+        }
+
+      }
+    }
+
+    .right {
+      @media (max-width: ($tablet - 1px)) {
+        order: 1;
+      }
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 0 40px;
+
+      .field-type-text-long {
+        text-align: left;
+        width: 46%;
+
+        @media (max-width: ($largeDesktop - 1px)) {
+          width: 50%;
+        }
+
+        @media (max-width: ($smallDesktop - 1px)) {
+          width: 55%;
+        }
+
+        @media (max-width: (1100px - 1px)) {
+          width: 70%;
+        }
+
+        @media (max-width: ($tablet - 1px)) {
+          width: 70%;
+        }
+
+        @media (max-width: ($mobile - 1px)) {
+          width: 80%;
+        }
+
+        p {
+          color: $gray-3;
+          line-height: 40px;
+          margin-top: 30px;
+
+          @media (max-width: ($mobile - 1px)) {
+            line-height: 25px;
+          }
+        }
+      }
+    }
+  }
+
+  .paragraph--type-left-text-and-right-image {
+    .left {
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      .field-type-text-long {
+        text-align: left;
+        width: 46%;
+
+        p {
+          color: $gray-3;
+          line-height: 40px;
+          margin-top: 30px;
+        }
+      }
+    }
+
+    .right {
+      .field-type-image {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+
+        .field-item {
+          &.parallax-enabled img {
+            @include scale(1.25);
+            transform-origin: bottom;
+          }
+        }
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+
+  .paragraph--type-centered-text {
+    background-color: $bg-gray;
+    padding: 6% 10% 4% 10%;
+    margin: 0 auto;
+
+    @media (max-width: ($smallDesktop - 1px)) {
+      padding-top: 120px;
+      padding-bottom: 20px;
+    }
+
+    @media (max-width: ($tablet - 1px)) {
+      padding-top: 40px;
+      padding-bottom: 0px;
+    }
+
+    @media (max-width: ($mobile - 1px)) {
+      padding-top: 30px;
+    }
+
+    h1, h2 {
+      color: $gray-4;
+    }
+
+    h2 {
+      //padding: 0 20%;
+      margin-bottom: 40px;
+
+      @media (max-width: ($mobile - 1px)) {
+        //padding: 0 2.5%;
+        margin-bottom: 30px;
+      }
+
+    }
+
+    p, li {
+      line-height: 40px;
+      color: $gray-3;
+
+      a {
+        color: $red;
+      }
+    }
+  }
+
+  .paragraph--type-three-columns {
+    background-color: $bg-gray;
+
+    .field-items {
+      display: flex;
+      justify-content: center;
+      width: 85%;
+      margin: 0 auto;
+
+      @media (max-width: ($tablet - 1px)) {
+        flex-direction: column;
+      }
+
+      @media (max-width: ($mobile - 1px)) {
+        width: 100%;
+        padding: 0 5%;
+      }
+
+      .field-item {
+        width: 100%;
+
+        .entity-wrapper {
+          height: 100%;
+        }
+
+        .paragraph--type-column-child {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          height: 100%;
+          text-align: center;
+
+          @media (max-width: ($mobile - 1px)) {
+            padding-top: 5%;
+          }
+
+          .field-type-text-long {
+            height: 400px;
+
+            @media (max-width: ($tablet - 1px)) {
+              height: auto;
+              margin-bottom: 30px;
+            }
+
+            @media (max-width: ($mobile - 1px)) {
+              margin-bottom: 0px;
+            }
+
+            /*@media (max-width: ($mobile - 1px)) {
+              height: 350px;
+            }
+
+            @media (max-width: ($mobile - 1px)) {
+              height: 400px;
+            }*/
+
+            h3 {
+              line-height: 40px;
+              width: 80%;
+              margin: 30px auto 20px auto;
+              color: $gray-4;
+
+              @media (max-width: ($mobile - 1px)) {
+                line-height: 30px;
+                margin-top: 15px;
+              }
+            }
+
+            p {
+              color: $gray-3;
+              line-height: 40px;
+
+              @media (max-width: ($mobile - 1px)) {
+                line-height: 25px;
+              }
+            }
+          }
+
+          .field-type-image {
+            width: 100px;
+            height: 100px;
+          }
+
+        }
+      }
+    }
+  }
+
+  .paragraph--type-block-with-square {
+    padding-top: 8%;
+    position: relative;
+
+    @media (max-width: ($tablet - 1px)) {
+      padding-top: 38%;
+    }
+
+    @media (max-width: ($mobile - 1px)) {
+      padding-top: 0;
+    }
+
+    .field-name-field-item-text-or-image {
+
+      .paragraph--type-image {
+        text-align: center;
+      }
+
+      &.left {
+        .paragraph--type-centered-text {
+          margin-left: 36%;
+          padding: 5% 7% 5% 15%;
+
+          @media (max-width: ($tablet - 1px)) {
+            margin-left: 18%;
+            padding-top: 15%;
+            transform: translateY(-50px);
+          }
+
+          @media (max-width: ($mobile - 1px)) {
+            transform: translateY(0);
+            margin: 0 auto;
+            padding: 10% 10% 5% 10%;
+          }
+        }
+
+        .paragraph--type-image {
+          margin-left: 5%;
+
+          @media (max-width: ($largeDesktop - 1px)) {
+            margin-left: 0;
+          }
+
+          img {
+            @media (max-width: ($tablet - 1px)) {
+              width: 90%;
+            }
+          }
+
+          @media (max-width: ($tablet - 1px)) {
+            margin: 0;
+          }
+        }
+      }
+
+      &.right {
+        .paragraph--type-centered-text {
+          margin-left: 14%;
+          padding: 5% 15% 5% 7%;
+
+          @media (max-width: ($tablet - 1px)) {
+            padding-top: 15%;
+            transform: translateY(-50px);
+          }
+        }
+
+        .paragraph--type-image {
+          margin-right: 5%;
+          overflow: hidden;
+
+          @media (max-width: ($largeDesktop - 1px)) {
+            margin-right: 0;
+          }
+
+          @media (max-width: ($mobile - 1px)) {
+            padding-top: 0%;
+          }
+
+          img {
+            @media (max-width: ($smallDesktop - 1px)) {
+              width: 90%;
+              @include scale(1.2);
+            }
+
+            @media (max-width: ($mobile - 1px)) {
+              width: 100%;
+            }
+
+          }
+
+          @media (max-width: ($tablet - 1px)) {
+            margin: 0;
+          }
+        }
+      }
+
+      .paragraph--type-centered-text {
+        background: white;
+        width: 50%;
+        text-align: left;
+
+        @media (max-width: ($tablet - 1px)) {
+          width: 80%;
+        }
+
+        @media (max-width: ($mobile - 1px)) {
+          width: 90%;
+        }
+
+        p {
+          line-height: 40px;
+          color: $gray-3;
+
+          @media (max-width: ($mobile - 1px)) {
+            line-height: 25px;
+          }
+        }
+
+      }
+    }
+
+    .paragraph--type-square {
+      position: absolute;
+      background: $red;
+      padding: 5%;
+      opacity: 0;
+
+      &.in-view, &.animation-done, &.animated {
+        opacity: 1;
+      }
+
+      @media (max-width: ($mobile - 1px)) {
+        width: 95%;
+        padding: 10%;
+        position: relative;
+      }
+
+      h1, h2, h3, h4, h5, h6, p, li, a {
+        color: white;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      ul {
+        list-style: none;
+        columns: 2;
+        column-gap: 30px;
+        break-inside: avoid;
+        margin-bottom: 40px;
+
+        @media (max-width: ($mobile - 1px)) {
+          column-gap: 15px;
+        }
+
+        li {
+          font-size: $sizeH4;
+          margin-left: 20px;
+          position: relative;
+
+          @media (max-width: ($tablet - 1px)) {
+            font-size: 16px;
+          }
+
+          &::before {
+            content: '\2014';
+            position: absolute;
+            margin-left: -20px;
+          }
+
+        }
+      }
+
+      a {
+        @include custom-button();
+        border-color: $white;
+
+        &:hover {
+          background: white;
+          color: $red;
+        }
+      }
+    }
+
+    //SQUARE RIGHT
+    .Right.paragraph--type-square {
+      top: 5%;
+      right: 14%;
+
+      @media (max-width: ($mediumDesktop - 1px)) {
+        right: 5%;
+      }
+
+      @media (max-width: (1400px - 1px)) {
+        right: 0;
+      }
+      @media (max-width: (1400px - 1px)) {
+        right: 2%;
+      }
+      @media (max-width: ($mobile - 1px)) {
+        right: 0;
+        width: 100%;
+      }
+
+    }
+
+    //SQUARE CENTER
+    .Center.paragraph--type-square {
+      top: 5%;
+    }
+
+    //SQUARE LEFT
+    .Left.paragraph--type-square {
+      left: 11%;
+      top: 5%;
+
+      @media (max-width: ($tablet - 1px)) {
+        left: 5%;
+      }
+
+      @media (max-width: ($mobile - 1px)) {
+        left: 0;
+        top: 0;
+      }
+    }
+
+  }
+
+  .paragraph--type-slider {
+    background-color: white;
+    text-align: center;
+    position: relative;
+    padding: 10% 0;
+
+    @media (max-width: ($tablet - 1px)) {
+      padding: 15% 0;
+    }
+
+    h3 {
+      color: $red;
+      font-style: italic;
+      margin-bottom: 40px;
+      padding: 0 50px;
+
+      @media (max-width: ($mobile - 1px)) {
+        padding: 0 30px;
+      }
+    }
+
+    p {
+      color: $gray-3;
+      margin: 0 auto;
+    }
+
+    .paragraph--type-slider-child {
+      width: 60%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 50px;
+
+      @media (max-width: ($tablet - 1px)) {
+        width: 90%;
+      }
+
+      blockquote {
+        @media (max-width: ($mobile - 1px)) {
+          padding: 0 10px;
+          margin: 10px;
+        }
+      }
+
+      .field-name-field-longtext1-i18n {
+        position: relative;
+
+        p {
+          max-width: 80%;
+          font-style: italic;
+          line-height: 34px;
+
+          @media (max-width: ($mobile - 1px)) {
+            max-width: 100%;
+            line-height: 25px;
+          }
+
+        }
+
+        &::before {
+          content: url("../images/guillemet.svg");
+          position: absolute;
+          left: 0;
+
+          @media (max-width: ($mobile - 1px)) {
+            transform: scale(0.5);
+            top: -10px;
+            left: -10px;
+          }
+        }
+
+        &::after {
+          content: url("../images/guillemet.svg");
+          position: absolute;
+          right: 2px;
+          bottom: 10px;
+          transform: rotate(180deg);
+
+          @media (max-width: ($mobile - 1px)) {
+            transform: rotate(180deg) scale(0.5);
+            right: -10px;
+            bottom: -20px;
+          }
+        }
+      }
+
+      .field-name-field-rating {
+        padding: 10px 0;
+
+        .starrating {
+          .rate-image {
+            background: url("../images/star.svg");
+            background-size: 100%;
+            width: 20px;
+            height: 19px;
+            margin: 0 2.5px;
+          }
+        }
+      }
+
+      .field-name-field-longtext2-i18n {
+        p {
+          font-style: normal;
+
+          &::before {
+            content: '\2014';
+            position: absolute;
+            margin-left: -20px;
+          }
+        }
+      }
+
+    }
+
+    .swiper-pagination {
+
+      .swiper-pagination-bullet {
+        background-color: #fff;
+        border: 1px solid #757575;
+        opacity: 1;
+        width: 14px;
+        height: 14px;
+        margin: 0 5px;
+        transition: border 0.3s, background 0.3s;
+
+        &:hover,
+        &:focus {
+          border-color: $red;
+          background-color: $red;
+        }
+      }
+
+      .swiper-pagination-bullet-active {
+        background-color: #757575;
+
+        &:hover,
+        &:focus {
+          border-color: #757575;
+          background-color: #757575;
+        }
+      }
+    }
+
+  }
+
+  // Forms
+  .form {
+    width: 80%;
+    margin: 0 auto;
+    position: relative;
+
+    @media (max-width: ($mobile - 1px)) {
+      width: 100%;
+      padding-left: 10%;
+      padding-right: 10%;
+    }
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    max-width: 1200px;
+
+    @media (max-width: ($largerDesktop - 1px)) {
+      max-width: 1000px;
+    }
+
+    @media (max-width: ($mobile - 1px)) {
+      flex-direction: column;
+    }
+
+    label {
+      text-transform: capitalize;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+
+      @media (max-width: ($tablet - 1px)) {
+        font-size: $sizeSmallerText
+      }
+    }
+
+    .form-item input, .form-item textarea, .form-item select {
+      border: 1px solid $gray-2;
+      border-radius: 5px;
+      height: 50px;
+    }
+
+    .js-form-type-textfield, .js-form-type-tel, .js-form-type-email, .js-form-type-select, .js-form-type-file {
+      width: 50%;
+      padding-right: 20px;
+      @media (max-width: ($mobile - 1px)) {
+        width: 100%;
+        padding-right: 0;
+      }
+
+    }
+
+    .js-form-type-textarea {
+      width: 100%;
+      padding-right: 20px;
+
+      @media (max-width: ($mobile - 1px)) {
+        padding-right: 0;
+      }
+    }
+
+    .js-form-type-select {
+      position: relative;
+
+      &::after {
+        content: url("../images/icons/arrow.svg");
+        width: 40px;
+        height: 40px;
+        display: block;
+        position: absolute;
+        right: 30px;
+        bottom: 10%;
+        pointer-events: none;
+
+        @media (max-width: ($mobile - 1px)) {
+          bottom: 10%;
+          right: 15px;
+        }
+      }
+
+      select {
+        color: $gray-2;
+
+        &:hover,
+        &:focus {
+          cursor: pointer;
+        }
+
+        option {
+          color: $gray-2;
+        }
+      }
+    }
+
+    div.form-actions {
+      width: 100%;
+      justify-content: center;
+      margin: 30px 0 80px;
+
+      @media (max-width: ($mobile - 1px)) {
+        margin-top: 60px;
+      }
+
+      input {
+        color: white;
+        background-color: $red;
+        width: unset;
+        padding: 15px 100px;
+        font-size: 20px;
+        transition: background 0.3s, border 0.3s;
+
+        &:hover,
+        &:focus {
+          background-color: $gray-4;
+          border-color: $gray-4;
+          color: white;
+        }
+
+        @media (max-width: ($tablet - 1px)) {
+          font-size: 16px;
+        }
+
+        @media (max-width: ($mobile - 1px)) {
+          width: 100%;
+        }
+
+      }
+    }
+  }
+
+  //social media
+  .field-name-field-media-list {
+    .field-items {
+      display: flex;
+    }
+
+    .LinkedIn.paragraph--type-social-media {
+      .field-name-field-social-media {
+        .field-item {
+          content: url("../images/social/share-linkedin.svg");
+        }
+      }
+    }
+
+    .Email.paragraph--type-social-media {
+      .field-name-field-social-media {
+        .field-item {
+          content: url("../images/social/share-email.svg");
+        }
+      }
+    }
+
+    .Facebook.paragraph--type-social-media {
+      .field-name-field-social-media {
+        .field-item {
+          content: url("../images/social/share-facebook.svg");
+        }
+      }
+    }
+
+    .Twitter.paragraph--type-social-media {
+      .field-name-field-social-media {
+        .field-item {
+          content: url("../images/social/share-twitter.svg");
+        }
+      }
+    }
+
+    .Instagram.paragraph--type-social-media {
+      .field-name-field-social-media {
+        .field-item {
+          content: url("../images/social/share-instagram.svg");
+        }
+      }
+    }
+
+    .paragraph--type-social-media {
+      margin-left: 10px;
+      position: relative;
+
+      .field-name-field-social-media {
+        position: relative;
+        width: 35px;
+        height: 35px;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+        pointer-events: none;
+
+        .field-item {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .field-name-field-link {
+        position: absolute;
+        top: 0;
+        z-index: 0;
+
+        .field-items {
+          .field-item {
+            a {
+              display: block;
+              width: 35px;
+              height: 35px;
+              background-color: $red;
+              border-radius: 50%;
+              transition: background 0.3s;
+
+              &:hover,
+              &:focus {
+                background-color: $gray-4;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

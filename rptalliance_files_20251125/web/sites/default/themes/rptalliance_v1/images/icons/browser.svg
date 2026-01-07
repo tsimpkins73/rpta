@@ -1,0 +1,19 @@
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 34.73 22.51">
+  <defs>
+    <style>.cls-1,.cls-3{fill:none;}.cls-2{clip-path:url(#clip-path);}.cls-3{stroke:#e9b9a7;stroke-linejoin:round;}
+    </style>
+    <clipPath id="clip-path" transform="translate(0 0)">
+      <rect class="cls-1" width="34.73" height="22.51"/>
+    </clipPath>
+  </defs>
+  <title>browser</title>
+  <g class="cls-2">
+    <rect class="cls-3" x="0.5" y="0.5" width="33.73" height="21.51"/>
+    <line class="cls-3" x1="0.5" y1="5.96" x2="34.23" y2="5.96"/>
+    <path class="cls-3" d="M4.19,3.36a.32.32,0,0,1-.64,0,.3.3,0,0,1,.32-.28A.3.3,0,0,1,4.19,3.36Z"
+          transform="translate(0 0)"/>
+    <ellipse class="cls-3" cx="7.57" cy="3.36" rx="0.32" ry="0.28"/>
+    <ellipse class="cls-3" cx="11.26" cy="3.36" rx="0.32" ry="0.28"/>
+  </g>
+</svg>

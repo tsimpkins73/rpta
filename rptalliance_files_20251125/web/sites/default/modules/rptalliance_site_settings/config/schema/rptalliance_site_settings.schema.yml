@@ -1,0 +1,23 @@
+rptalliance_site_settings.config:
+  type: config_object
+  label: 'My module basic settings'
+  mapping:
+    language:
+      type: string
+      label: 'Language code'
+    instagram_url:
+      type: text
+      translatable: true
+      label: 'Instagram URL'
+    twitter_url:
+      type: text
+      translatable: true
+      label: 'Twitter URL'
+    facebook_url:
+      type: text
+      translatable: true
+      label: 'Facebook URL'
+    linkedin_url:
+      type: text
+      translatable: true
+      label: 'Linkedin URL'

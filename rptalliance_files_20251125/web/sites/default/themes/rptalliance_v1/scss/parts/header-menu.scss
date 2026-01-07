@@ -1,0 +1,96 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+//header front-page
+body.path-frontpage {
+  #header-menu {
+    ul {
+      li {
+        a {
+          color: white;
+          padding-bottom: 5px;
+          border-bottom: transparent 2px solid;
+          transition: border-bottom 0.3s;
+
+          &:hover {
+            border-bottom: white 2px solid;
+          }
+        }
+      }
+    }
+  }
+}
+
+#header-menu {
+  ul {
+    display: flex;
+    margin: 0;
+
+    li {
+      padding: 0 30px;
+
+      a {
+        font-size: $sizeSmallText;
+        color: $gray-4;
+        text-decoration: none;
+        text-transform: uppercase;
+        padding-bottom: 5px;
+        border-bottom: transparent 2px solid;
+        transition: border-bottom 0.3s;
+
+        &:hover {
+          border-bottom: $gray-4 2px solid;
+        }
+      }
+    }
+
+    li.menu-item--active-trail {
+      a {
+        color: $red;
+      }
+    }
+  }
+}
+
+#header-menu-mobile {
+  justify-content: flex-start;
+  position: absolute;
+  right: 0;
+  top: 75px;
+  z-index: 10;
+  background: white;
+  width: 30vw;
+  height: 100vh;
+
+  @media (max-width: ($mobile - 1px)) {
+    width: 100vw;
+  }
+
+  nav {
+    ul.menu {
+      margin-top: 50px;
+      margin-left: 30px;
+
+      li {
+        padding: 15px 0;
+
+        a {
+          font-size: 22px;
+          color: $gray-4;
+          text-decoration: none;
+          text-transform: uppercase;
+        }
+
+        &.menu-item--active-trail {
+          a {
+            border-bottom: solid 2px $gray-4;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+

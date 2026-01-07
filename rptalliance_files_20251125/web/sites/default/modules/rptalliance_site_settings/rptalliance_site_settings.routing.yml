@@ -1,0 +1,7 @@
+rptalliance_site_settings.config:
+  path: '/admin/config/services/rptalliance_site_settings'
+  defaults:
+    _form: '\Drupal\rptalliance_site_settings\Form\SiteSettingsConfigForm'
+    _title_callback: '\Drupal\rptalliance_site_settings\Form\SiteSettingsConfigForm::getTitle'
+  requirements:
+    _permission: 'access site settings'

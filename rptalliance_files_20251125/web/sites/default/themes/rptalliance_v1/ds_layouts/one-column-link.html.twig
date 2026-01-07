@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Display Suite One Column Link template.
+ *
+ * Available variables:
+ * - outer_wrapper: outer wrapper element
+ * - attributes: content region attributes
+ * - ds_content_wrapper: wrapper element around ds_content region
+ * - ds_content_attributes: attributes for ds_content region
+ * - ds_content: content of ds_content region
+ */
+#}
+
+<{{ outer_wrapper }}{{ attributes.addClass('ds-1col-link', 'clearfix') }}>
+
+{{ title_suffix.contextual_links }}
+
+<a href="{{ path('entity.node.canonical', {'node': node.id}) }}" class="link-wrapper">
+  <{{ ds_content_wrapper }}{{ ds_content_attributes }}>
+  {{ ds_content }}
+</{{ ds_content_wrapper }}>
+</a>
+
+</{{ outer_wrapper }}>

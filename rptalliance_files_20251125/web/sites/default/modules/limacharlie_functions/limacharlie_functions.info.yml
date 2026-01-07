@@ -1,0 +1,7 @@
+name: Lima Charlie - Functions
+type: module
+description: Provide functions to use in the whole site.
+package: Lima Charlie
+
+core: 8.x
+core_version_requirement: ^8 || ^9 || ^10 || ^11

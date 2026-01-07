@@ -1,0 +1,55 @@
+<?php
+
+function rptalliance_contact_theme($existing, $type, $theme, $path) {
+  return [
+    'rptalliance_contact' => [
+      'variables' => [
+        'values' => []
+      ],
+    ],
+    'rptalliance_career' => [
+      'variables' => [
+        'values' => []
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_mail().
+ */
+function rptalliance_contact_mail($key, &$message, $params) {
+  $options = array(
+    'langcode' => $message['langcode'],
+  );
+
+  switch ($key) {
+    case 'career_form':
+    case 'contact_form':
+      $message['subject'] = $params['subject'];
+      $message['body'][] = $params['message'];
+
+      // NOTE LIMA CHARLIE: we need to set the header as $message['headers']['reply-to'] and NOT $message['headers']['Reply-To'] as it is
+      // supposed to be. There is a bug in SMTP module that overrides the 'Reply-To' header but doesn't if you use 'reply-to' (lowercase)
+      $message['reply-to'] = $message['headers']['reply-to'] = $params["reply-to"];
+      break;
+  }
+}
+
+/**
+ * Implements hook_mail_alter().
+ */
+function rptalliance_contact_mail_alter(&$message) {
+  switch ($message['key']) {
+    case 'career_form':
+    case 'contact_form':
+      // The following code block has only been tested with MimeMail,
+      // might not be fulle compatible with SMTP module
+      if (isset($message['params']['from'])) {
+        $message['headers']["From"] = $message['params']['from'];
+        $message['headers']["Sender"] = $message['params']['from'];
+      }
+      break;
+  }
+}
+

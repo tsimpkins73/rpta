@@ -1,0 +1,7 @@
+name: RPT Alliance - Forms
+type: module
+description: Handles the contact form
+package: Lima Charlie
+
+core: 8.x
+core_version_requirement: ^10 || ^11

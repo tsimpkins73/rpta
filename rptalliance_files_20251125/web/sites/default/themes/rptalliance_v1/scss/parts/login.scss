@@ -1,0 +1,36 @@
+//Page USER-LOGIN
+body.path-user {
+
+  main {
+    min-height: calc(100vh - 350px);
+  }
+
+  form {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 500px;
+
+    margin-top: 5%;
+
+    div {
+      width: 100%;
+    }
+
+    .js-form-type-textfield {
+      padding: 0;
+    }
+  }
+
+}
+
+//Page 404 - 403
+
+body.page-node-2, body.page-node-3 {
+  main {
+    height: calc(100vh - 350px);
+  }
+}
+
+

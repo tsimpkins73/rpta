@@ -1,0 +1,20 @@
+<div id="partners-listing">
+  {% if data.nodes %}
+    <h4 class="in-view" data-animation="fadeInUp" data-animation-delay="0.2s" data-animation-duration="1.8s">{{ "Some of our trusted clients"  | t }}</h4>
+    <div class="partners in-view" data-animation="fadeInUp" data-animation-delay="0.2s" data-animation-duration="1.8s">
+      {% for node in data.nodes %}
+        {{ node }}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="contact in-view" data-animation="fadeInUp" data-animation-delay="0.2s" data-animation-duration="1.8s">
+    <h2>{{ "Get in touch"  | t }}</h2>
+    <p>{{ "Interested in working with us? Tell us what you want to achieve with your project and let’s discuss how we can help. Contact us to schedule a call."  | t }}</p>
+    <a href="{{ path('entity.node.canonical', {'node': 6}) }}">{{ "Contact us"  | t }}</a>
+  </div>
+
+  <div class="pipe">
+    <img class="parallax-enabled parallax-always" data-parallax-speed="-0.05" src="{{ base_path ~ directory }}/images/pipes.png">
+  </div>
+</div>

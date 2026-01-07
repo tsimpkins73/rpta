@@ -1,0 +1,10 @@
+name: RPT Alliance - Field formatters
+type: module
+description: Provides field formatters.
+package: Lima Charlie
+
+core: 8.x
+core_version_requirement: ^10 || ^11
+
+dependencies:
+  - drupal:field

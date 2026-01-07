@@ -1,0 +1,7 @@
+name: RPT Alliance - Extra fields
+type: module
+description: Provide extra fields
+package: Lima Charlie
+
+core: 8.x
+core_version_requirement: ^10 || ^11

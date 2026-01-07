@@ -1,0 +1,201 @@
+/* Lima Charlie addons
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.container {
+  width: 100%;
+  max-width: 100%;
+
+  @media (max-width: ($tablet - 1px)) {
+    padding: 0 $padding;
+  }
+  @media (min-width: $tablet) {
+    padding: 0 $padding;
+  }
+
+  /* Larger than Desktop HD */
+  @media (min-width: 1620px) {
+    //width: 1520px + 60px;
+    //max-width: $layoutWidth;
+  }
+
+  &.small {
+    max-width: $smallDesktop;
+  }
+
+  &.large {
+    max-width: $maxWidthLarge;
+
+    /* Larger than Desktop HD */
+    @media (min-width: 1440px) {
+      width: 1340px + 60px;
+    }
+    /* Larger than Desktop HD */
+    @media (min-width: 1620px) {
+      width: 1580px + 60px;
+    }
+  }
+
+  &.larger {
+    max-width: $maxWidthLarger;
+
+    /* Larger than Desktop HD */
+    @media (min-width: 1440px) {
+      width: 1340px + 60px;
+    }
+
+    /* Larger than Desktop HD */
+    @media (min-width: 1620px) {
+      width: 1520px + 60px;
+    }
+
+    /* Larger than Desktop HD */
+    @media (min-width: 1840px) {
+      width: 1740px + 60px;
+    }
+
+    @media (min-width: 1920px) {
+      width: 1860px + 60px;
+    }
+  }
+
+  &.full-width-mobile {
+    @media (max-width: ($mobile - 1px)) {
+      width: 100%;
+      max-width: 100%;
+      padding: 0px;
+    }
+  }
+
+  &.full-width {
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0px;
+    margin: 0px;
+
+    //&.padded {
+    //  @media (max-width: ($tablet - 1px)) {
+    //    padding: 0 $padding;
+    //  }
+    //  @media (min-width: $tablet) {
+    //    padding: 0 $padding;
+    //  }
+    //  @media (max-width: $phablet - 1px) {
+    //    padding: 0 $padding;
+    //  }
+    //  @media (max-width: $mobile - 1px) {
+    //    padding: 0 $padding;
+    //  }
+    //}
+  }
+
+  &.full-width-limit {
+    width: 100%;
+    box-sizing: border-box;
+    max-width: $maxWidth;
+    padding: 0px;
+    margin: 0px auto;
+
+    &.large {
+      max-width: $maxWidthLarge;
+    }
+
+    &.larger {
+      max-width: $maxWidthLarger;
+    }
+
+    &.padded {
+      @media (max-width: ($tablet - 1px)) {
+        padding: 0 20px;
+      }
+      @media (min-width: $tablet) {
+        padding: 0 70px;
+      }
+    }
+  }
+}
+
+.vertical-middle {
+  vertical-align: middle;
+}
+
+@media (min-width: 550px) {
+
+  .one-fifth.columns {
+    width: (100% / 5) - 1;
+    margin: 0 0.5%;
+  }
+
+  .container.no-margin {
+
+    .column,
+    .columns {
+      margin-left: 0%;
+    }
+
+    .column:first-child,
+    .columns:first-child {
+      margin-left: 0;
+    }
+
+    .one.column,
+    .one.columns {
+      width: (100% / 12) *1;
+    }
+
+    .two.columns {
+      width: (100% / 12) *2;
+    }
+
+    .three.columns {
+      width: (100% / 12) *3;
+    }
+
+    .four.columns {
+      width: (100% / 12) *4;
+    }
+
+    .five.columns {
+      width: (100% / 12) *5;
+    }
+
+    .six.columns {
+      width: (100% / 12) *6;
+    }
+
+    .seven.columns {
+      width: (100% / 12) *7;
+    }
+
+    .eight.columns {
+      width: (100% / 12) *8;
+    }
+
+    .nine.columns {
+      width: (100% / 12) *9;
+    }
+
+    .ten.columns {
+      width: (100% / 12) *10;
+    }
+
+    .eleven.columns {
+      width: (100% / 12) *11;
+    }
+
+    .twelve.columns {
+      width: (100% / 12) *12;
+    }
+
+    .one-third.column {
+      width: 33.3333333333%;
+    }
+
+    .two-thirds.column {
+      width: 66.6666666667%;
+    }
+
+    .one-half.column {
+      width: 50%;
+    }
+  }
+}

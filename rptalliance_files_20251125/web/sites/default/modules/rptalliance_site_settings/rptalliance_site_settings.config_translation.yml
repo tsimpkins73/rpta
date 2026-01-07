@@ -1,0 +1,6 @@
+rptalliance_site_settings.config:
+  title: 'Site settings'
+  base_route_name: rptalliance_site_settings.config
+  names:
+    - rptalliance_site_settings.config
+#

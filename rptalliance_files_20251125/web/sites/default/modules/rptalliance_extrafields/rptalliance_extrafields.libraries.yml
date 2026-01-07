@@ -1,0 +1,8 @@
+rptalliance-cart:
+  version: 1.x
+  js:
+    js/page_menu.js: { }
+  dependencies:
+    - core/jquery
+    - core/drupal
+

@@ -1,0 +1,15 @@
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 35 28.63">
+  <defs>
+    <style>.cls-1,.cls-3{fill:none;}.cls-2{clip-path:url(#clip-path);}.cls-3{stroke:#e9b9a7;stroke-linejoin:round;}
+    </style>
+    <clipPath id="clip-path">
+      <rect class="cls-1" width="35" height="28.63"/>
+    </clipPath>
+  </defs>
+  <title>enveloppe</title>
+  <g class="cls-2">
+    <path class="cls-3"
+          d="M34.5,23.41,19.36,12m-3.72,0L.5,23.41M.5.5l17,12.86L34.5.5m0,0H.5V23.41H13v4.72l4.85-4.72H34.5Z"/>
+  </g>
+</svg>

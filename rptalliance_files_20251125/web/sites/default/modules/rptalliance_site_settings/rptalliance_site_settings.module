@@ -1,0 +1,30 @@
+<?php
+
+function rptalliance_site_settings_theme($existing, $type, $theme, $path) {
+
+  return [
+    'socials_block' => [
+      'variables' => [
+        'language' => '',
+        'socials' => '',
+      ],
+    ],
+  ];
+}
+
+/**
+ * Adds an extra link to the manager side menu.
+ */
+function rptalliance_site_settings_manager_menu() {
+  $extra_links = array();
+
+  $extra_links[] = array(
+    "title" => t("Site settings"),
+    "icon" => "fas fa-cog",
+    "href" => \Drupal\Core\Url::fromRoute("rptalliance_site_settings.config"),
+    "class" => array(((\Drupal::routeMatch()->getRouteName() == "rptalliance_site_settings.config") ? "active" : "")),
+    "weight" => 100,
+  );
+
+  return $extra_links;
+}

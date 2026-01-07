@@ -1,0 +1,468 @@
+<?php
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_preprocess_HOOK()
+ */
+function rptalliance_v1_preprocess_field(&$variables) {
+
+  // Get menu object
+  $current_route = \Drupal::routeMatch();
+
+  // Drupal has fetched the entity for us already.
+  $node = $current_route->getParameters()->get('node');
+
+  // Replace the tokens on the fields of these content types
+  $type_and_fields = array(
+    // NODES
+    //    'front_page' => array(
+    //      'view_mode' => array(
+    //        'full' => array(
+    //          'body'
+    //        )
+    //      )
+    //    ),
+    //        'basic_page' => array(
+    //          'view_mode' => array(
+    //            'full' => array(
+    //
+    //            )
+    //          )
+    //        ),
+    // PARAGRAPHS
+    'centered_text' => array('field_longtext1_i18n'),
+    'column_child' => array('field_image1', 'field_longtext1_i18n'),
+    'wide_image_with_centered_text' => array('field_longtext1_i18n', 'field_link1_i18n'),
+    'left_image_and_right_text' => array('field_longtext1_i18n'),
+    'left_text_and_right_image' => array('field_longtext1_i18n')
+  );
+
+  // Define current properties
+  $current_bundle = $variables['element']['#bundle'];
+  $current_field_view_mode = ($variables['element']["#view_mode"] == "_custom" && !empty($variables['element']["#ds_view_mode"])) ? $variables['element']["#ds_view_mode"] : $variables['element']["#view_mode"];
+  $current_field_name = $variables['field_name'];
+
+  // Use the following code to list all fields on current page
+  //  dpm($current_bundle . " - ". $current_field_view_mode . " - " . $current_field_name) ;
+
+  // Use the following code to debug a single field using its field
+  // if ($variables['field_name'] == "title") {
+  //     dpm($variables);
+  // }
+
+  if (isset($type_and_fields[$current_bundle])) {
+    // Bundle is in array
+    // dpm("Bundle " . $current_bundle . " is  settings array.");
+
+    if ((!isset($type_and_fields[$current_bundle]["view_mode"]) && in_array($current_field_name, $type_and_fields[$current_bundle])) || isset($type_and_fields[$current_bundle]["view_mode"][$current_field_view_mode]) && in_array($current_field_name, $type_and_fields[$current_bundle]["view_mode"][$current_field_view_mode])) {
+      // Field is active for current view mode (or any view mode if view_mode is empty
+      // dpm("Altering field is active for " . $current_bundle . " - " . $current_field_name . " - " . $current_field_view_mode);
+
+      // Apply AOS data attribute on multiple field-item
+      foreach ($variables['items'] as $count => $item) {
+        $variables['items'][$count]['attributes']->addClass('in-view');
+        $variables['items'][$count]['attributes']['data-animation'] = 'fadeInUp';
+        $variables['items'][$count]['attributes']['data-animation-delay'] = '0.2s';
+        $variables['items'][$count]['attributes']['data-animation-duration'] = '1.8s';
+      }
+    }
+  }
+
+  // PARALLAX - Add parallax to image or text
+  $parallax_fields = array(
+    'basic_page' => array(
+      'view_mode' => array(
+        'full' => array(
+          'field_image1' => -0.1,
+        )
+      )
+    ),
+
+    // PARAGRAPHS
+    'wide_image_with_centered_text' => array(
+      'field_image1' => -0.15,
+    ),
+    'left_image_and_right_text' => array(
+      'field_image1' => -0.1,
+    ),
+    'left_text_and_right_image' => array(
+      'field_image1' => -0.1,
+    ),
+    'image' => array(
+      'field_image1' => -0.1,
+    ),
+  );
+
+  if (isset($parallax_fields[$current_bundle])) {
+    // Bundle is in array
+    // dpm("Bundle " . $current_bundle . " is  settings array.");
+
+    if ((!isset($parallax_fields[$current_bundle]["view_mode"]) && array_key_exists($current_field_name, $parallax_fields[$current_bundle])) || isset($parallax_fields[$current_bundle]["view_mode"][$current_field_view_mode]) && array_key_exists($current_field_name, $parallax_fields[$current_bundle]["view_mode"][$current_field_view_mode])) {
+
+      // Field is active for current view mode (or any view mode if view_mode is empty
+      // dpm("Altering field is active for " . $current_bundle . " - " . $current_field_name . " - " . $current_field_view_mode);
+
+      $parallax_speed = $parallax_fields[$current_bundle][$current_field_name] ?? $parallax_fields[$current_bundle]["view_mode"][$current_field_view_mode][$current_field_name];
+
+      // Apply Parallax data attribute on multiple field-item
+      foreach ($variables['items'] as $count => $item) {
+        $variables['items'][$count]['attributes']->addClass('parallax-enabled');
+        $variables['items'][$count]['attributes']['data-parallax-speed'] = $parallax_speed;
+
+        // Prevent bug when load page from the bottom
+        if ($current_bundle == "basic_page" && $current_field_name == "field_image1") {
+          $variables['items'][$count]['attributes']->addClass('parallax-always');
+        }
+      }
+
+    }
+  }
+
+}
+
+/**
+ * Implements hook_preprocess_HOOK()
+ */
+function rptalliance_v1_preprocess_ds_entity_view(&$variables) {
+
+  // IMPORTANT: Requires altered ds-entity-view.html.twig
+
+  // Add nid for reference
+  if (isset($variables['content']['#node'])) {
+    $variables['attributes']["data-nid"] = $variables['content']['#node']->id();
+  }
+
+  // Prevent error, content is sometime empty
+  if (isset($variables['content']['#bundle']) && !empty($variables['content']['#bundle'])) {
+
+    // Define current properties
+    $current_bundle = $variables['content']['#bundle'];
+
+    $current_field_view_mode = ($variables['content']["#view_mode"] == "_custom" && !empty($variables['content']["#ds_view_mode"])) ? $variables['content']["#ds_view_mode"] : $variables['content']["#view_mode"];
+
+    $type_and_fields = array(
+      'team' => array('teaser'),
+      'services' => array('teaser'),
+      'slider' => array('default'),
+    );
+
+    // Use the following code to list all fields on current page
+    // dpm($current_bundle . " - " . $current_field_view_mode);
+
+    if (isset($type_and_fields[$current_bundle])) {
+      // Bundle is in array
+      // dpm("Bundle " . $current_bundle . " is  settings array.");
+
+      if (in_array($current_field_view_mode, $type_and_fields[$current_bundle])) {
+        // Apply AOS data attribute on entity
+        $variables['attributes']['class'][] = 'in-view';
+        $variables['attributes']['data-animation'] = 'fadeInUp';
+        $variables['attributes']['data-animation-delay'] = "0.2s";
+        $variables['attributes']['data-animation-duration'] = "2.1s";
+      }
+    }
+
+    if ($current_bundle == "basic_page" && $current_field_view_mode == "full") {
+      // Theme color
+      $variables['attributes']["class"] = \Drupal::service('limacharlie_functions')->_get_field_value($variables["content"]["#entity"], "field_color1");
+    }
+
+    // Paragraphs
+    $paragraphs_type = array(
+      'left_image_and_right_text' => array('default'),
+      'left_text_and_right_image' => array('default'),
+      'three_columns' => array('default'),
+      'block_with_square' => array('default'),
+      'square' => array('default'),
+      'social_media' => array('default'),
+    );
+
+    if (isset($paragraphs_type[$current_bundle])) {
+      if (in_array($current_field_view_mode, $paragraphs_type[$current_bundle])) {
+
+        // Square position
+        if (\Drupal::service('limacharlie_functions')->_get_field_value($variables["content"]["#entity"], "field_position1")) {
+          $variables['content']['#attributes']['class'][] = \Drupal::service('limacharlie_functions')->_get_field_value($variables["content"]["#entity"], "field_position1");
+        }
+
+        // Choose social media
+        if (\Drupal::service('limacharlie_functions')->_get_field_value($variables["content"]["#entity"], "field_social_media")) {
+          $variables['content']['#attributes']['class'][] = \Drupal::service('limacharlie_functions')->_get_field_value($variables["content"]["#entity"], "field_social_media");
+        }
+
+      }
+    }
+
+    // Anchor
+    $anchors_type = array(
+      'block_special' => array('default'),
+      'left_image_and_right_text' => array('default'),
+      'left_text_and_right_image' => array('default'),
+      'left_text_and_right_text' => array('default'),
+      'left_text_and_right_video' => array('default'),
+      'partners' => array('default'),
+      'teams' => array('default'),
+      'prices' => array('default'),
+      'two_columns' => array('default'),
+      'three_columns' => array('default'),
+    );
+
+    if (isset($anchors_type[$current_bundle])) {
+      if (in_array($current_field_view_mode, $anchors_type[$current_bundle])) {
+        $sanitized = Drupal\Component\Utility\Html::cleanCssIdentifier(\Drupal::service('limacharlie_functions')->_get_field_value($variables["content"]["#entity"], "field_text1"));
+
+        if ($sanitized) {
+          $variables['attributes']['id'] = strtolower($sanitized);
+        }
+      }
+    }
+
+  }
+
+}
+
+/**
+ * Implements hook_preprocess_HOOK()
+ */
+function rptalliance_v1_preprocess(&$variables) {
+  global $base_url;
+
+  // Get menu object
+  $current_route = \Drupal::routeMatch();
+  $request = \Drupal::request();
+
+  // Drupal has fetched the entity for us already.
+  $node = $current_route->getParameters()->get('node');
+
+  // Make base_path variables in all twig template, normally only in templates/*.twig
+  $variables['base_path'] = base_path();
+  $theme_path = \Drupal::service('extension.list.theme')->getPath("rptalliance_v1");
+  $variables['images'] = $base_url . "/" . $theme_path;
+
+  $page_title = \Drupal::service('title_resolver')->getTitle($request, $current_route->getRouteObject());
+  $variables['my_node_title'] = $page_title;
+}
+
+/**
+ * Implements hook_preprocess_HOOK()
+ */
+function rptalliance_v1_preprocess_page(&$variables) {
+  global $base_url;
+
+  // Get menu object
+  $current_route = \Drupal::routeMatch();
+  $request = \Drupal::request();
+
+  // Drupal has fetched the entity for us already.
+  $node = $current_route->getParameters()->get('node');
+
+  // Status redirect
+  //  $status = drupal_get_http_header("status");
+
+  // If there is not an existing class array, create an empty array.
+  //  if (!isset($variables['attributes']['class'])) {
+  //    $variables['attributes']['class'] = [];
+  //  }
+
+  // Merge with any classes that may have been set by other hook_preprocess_menu invocations
+  //  $variables['attributes']['class'] = array_merge($variables['attributes']['class'], ['my-menu']);
+
+  $theme_path = \Drupal::service('extension.list.theme')->getPath("rptalliance_v1");
+
+  $variables['logo_svg'] = $base_url . "/" . $theme_path . "/images/logo.svg";
+
+  $variables['site_name'] = \Drupal::config('system.site')->get('name');
+
+  $variables['front_page'] = Url::fromRoute('<front>')->toString();
+  $variables['privacy_page'] = Url::fromRoute('entity.node.canonical', ['node' => 25])->toString();
+
+  // By default, layout is using a container (for max-width)
+  // Full width
+  // $variables['is_fullwidth'] = isset($variables['node']) && (in_array($variables['node']->getType(), array('resource')));
+
+  // informations for JS use.
+  $variables['#attached']['drupalSettings']['pathToTheme'] = base_path() . $variables['directory'];
+  $variables['#attached']['drupalSettings']['baseUrl'] = $base_url;
+  $variables['#attached']['drupalSettings']['currentLanguage'] = \Drupal::languageManager()->getCurrentLanguage()->getId();
+}
+
+/**
+ * Implements hook_preprocess_HOOK()
+ */
+function rptalliance_v1_preprocess_html(&$variables) {
+  //  $status = drupal_get_http_header("status");
+  $status = "200";;
+
+  // Front page override
+  $variables['is_front'] = (\Drupal::service('path.matcher')->isFrontPage()) || ($status == "404 Not Found") || ($status == "403 Forbidden");
+
+  // Add page-node-X to body classes
+  if ($node = \Drupal::request()->attributes->get('node')) {
+    $variables['attributes']['class'][] = 'page-node-' . $node->id();
+  }
+
+  // Add page-taxonomy-term-X to body classes
+  if ($term = \Drupal::request()->attributes->get('taxonomy_term')) {
+    $variables['attributes']['class'][] = 'page-taxonomy-term-tid-' . $term->id();
+    $variables['attributes']['class'][] = 'page-taxonomy-term-vid-' . $term->bundle();
+  }
+
+  // Add metas enable adds Add To Home Screen support on iOS
+  _theme_enable_add_to_home_screen($variables, "rptalliance_v1");
+}
+
+/**
+ * Simple function to enable Add To Home Screen on iOS
+ */
+function _theme_enable_add_to_home_screen(&$variables, $theme_name) {
+
+  global $base_url;
+  $theme_path = \Drupal::service('extension.list.theme')->getPath($theme_name);
+
+  // Add-meta : apple-mobile-web-app-capable (to allow Add to Home Screen feature)
+  $variables['page']['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => [
+        'name' => 'apple-mobile-web-app-capable',
+        'content' => 'yes',
+      ],
+    ],
+    'apple-mobile-web-app-capable'
+  ];
+
+  // Add-meta : apple-mobile-web-app-title (to allow Add to Home Screen feature)
+  $variables['page']['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => [
+        'name' => 'apple-mobile-web-app-title',
+        'content' => \Drupal::config('system.site')->get('name'),
+      ],
+    ],
+    'apple-mobile-web-app-title'
+  ];
+
+  $variables['page']['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => [
+        'name' => 'application-name',
+        'content' => \Drupal::config('system.site')->get('name'),
+      ],
+    ],
+    'application-name'
+  ];
+
+  // Add-meta : apple-mobile-web-app-title (to allow Add to Home Screen feature)
+  $variables['page']['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'apple-touch-icon',
+        'sizes' => '180x180',
+        'href' => $base_url . "/" . $theme_path . "/images/favicons/apple-touch-icon.png",
+      ],
+    ],
+    'apple-touch-icon'
+  ];
+
+  $variables['page']['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'manifest',
+        'href' => $base_url . "/" . $theme_path . "/images/favicons/site.webmanifest",
+      ],
+    ],
+    'manifest'
+  ];
+
+  $variables['page']['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'mask-icon',
+        'href' => $base_url . "/" . $theme_path . "/images/favicons/safari-pinned-tab.svg",
+      ],
+    ],
+    'mask-icon'
+  ];
+
+  $variables['page']['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => [
+        'name' => 'msapplication-TileColor',
+        'content' => "#ffffff",
+      ],
+    ],
+    'msapplication-TileColor'
+  ];
+
+  $variables['page']['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => [
+        'name' => 'theme-color',
+        'content' => "#ffffff",
+      ],
+    ],
+    'theme-color'
+  ];
+
+}
+
+/**
+ * Implements hook_preprocess_flippy()
+ */
+function rptalliance_v1_preprocess_flippy(&$vars) {
+
+  if (!empty($vars['prev']) && $vars['prev']['#type'] == 'link') {
+    $prev_title = $vars['prev']['#title'];
+    $vars['prev_label'] = $prev_title;
+    $vars['prev_url'] = $vars['prev']['#url']->toString();
+  }
+  if (!empty($vars['next']) && $vars['next']['#type'] == 'link') {
+    $next_title = $vars['next']['#title'];
+    $vars['next_label'] = $next_title;
+    $vars['next_url'] = $vars['next']['#url']->toString();
+  }
+}
+
+/**
+ * Override the menu switcher links
+ */
+function rptalliance_v1_preprocess_links__language_block(&$variables) {
+  $current_language = \Drupal::languageManager()->getCurrentLanguage()->getId();
+
+  foreach ($variables['links'] as $langcode => $link) {
+    $language = \Drupal::languageManager()->getLanguage($langcode);
+    $abbr = $language->getId();
+    $name = $language->getName();
+
+    if ($current_language == $abbr) {
+      unset($variables['links'][$langcode]);
+      $variables['links'][$langcode]['link']['#title'] = ucfirst($abbr);
+    } else {
+      $variables['links'][$langcode]['link']['#title'] = ucfirst($abbr);
+    }
+
+  }
+}
+
+/**
+ * Alter attachments (typically assets) to a page before it is rendered.
+ */
+function rptalliance_v1_page_attachments_alter(&$page) {
+  $viewport = array(
+    '#type' => 'html_tag',
+    '#tag' => 'meta',
+    '#attributes' => array(
+      'name' => 'viewport',
+      'content' => 'width=device-width, initial-scale=1.0',
+    ),
+  );
+  $page['#attached']['html_head'][] = [$viewport, 'viewport'];
+}

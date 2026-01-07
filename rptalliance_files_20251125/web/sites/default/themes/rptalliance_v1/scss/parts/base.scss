@@ -1,0 +1,167 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  line-height: normal;
+}
+
+body {
+  position: relative;
+  background-color: $white;
+  color: $black;
+  overflow-x: hidden;
+  @include font-regular();
+  font-weight: $weightNormal;
+
+  &.path-user main {
+    padding-top: 0;
+  }
+
+  // Prevent transition from showing on load (when console open, etc).
+  &:not(.ready) {
+    &, * {
+      transition: none !important;
+    }
+  }
+
+  &.disable-scroll {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    overflow-y: scroll;
+  }
+}
+
+main {
+  font-family: $mainFont;
+}
+
+nav {
+  outline: none;
+}
+
+*[data-animation] {
+  // text look blurry when animating
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-perspective: 1000;
+}
+
+.splitting {
+  .word {
+    opacity: 0;
+  }
+}
+
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+.in-view {
+  visibility: hidden;
+}
+
+#page .layout-content {
+
+  a {
+    //@include default-link($white, transparent, $white, $white);
+    line-height: unset;
+  }
+
+  div[data-drupal-messages] a {
+    color: inherit;
+  }
+
+  h1, h2, h3, h4, h5 {
+    letter-spacing: initial;
+    font-weight: $weightNormal;
+  }
+
+  h2 {
+    font-weight: 300;
+  }
+
+  p, li {
+    font-size: $sizeH4;
+
+    @media (max-width: ($mediumDesktop - 1px)) {
+      font-size: $sizeH5;
+    }
+    @media (max-width: ($smallDesktop - 1px)) {
+      font-size: $sizeH6;
+    }
+
+    @media (max-width: ($tablet - 1px)) {
+      font-size: $sizeText;
+    }
+  }
+
+  pre, blockquote, dl, figure, table, p, ul, ol, form {
+    //margin-bottom: 30px;
+    //line-height: 1.4em;
+  }
+
+  b, strong {
+    font-weight: 600;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .right {
+    text-align: right;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+}
+
+/*a.button,
+#page a.button,
+button,
+#page button {
+  @include main-button($white, $white, transparent, $black, $white, $white);
+  margin: 0;
+
+}*/
+
+.field-type-image {
+  line-height: 0;
+}
+
+u {
+  text-decoration: none;
+  border-bottom: solid 1px $black;
+}
+
+.messages {
+  padding: 40px;
+  background-position: left 20px center;
+}
+
+//.messages {
+//  position: absolute;
+//  height: 50px;
+//  width: 80%;
+//  top: 3%;
+//  transform: translateX(12.5%);
+//  z-index: 50;
+//
+//  * {
+//    color: $black;
+//  }
+//}
+
+.node-unpublished {
+  background-color: rgba(255, 2, 2, 0.2);
+}
+

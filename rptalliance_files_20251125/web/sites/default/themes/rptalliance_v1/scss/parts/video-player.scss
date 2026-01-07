@@ -1,0 +1,184 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+.lc-video-player-container {
+  position: relative;
+  overflow: hidden;
+
+  .lc-video-player-thumbnail {
+    cursor: pointer;
+    line-height: 0;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .lc-video-player-play-btn {
+    position: absolute;
+    cursor: pointer;
+    top: 50%;
+    left: 50%;
+    pointer-events: none;
+    @include translate(-50%, -50%);
+    backface-visibility: hidden;
+    @include transform(translate(-50%, -50%) scale(1));
+    @include transition(transform $transitionSpeed $quadOut);
+
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    @media (max-width: ($mobile - 1px)) {
+      width: 80px;
+      height: 80px;
+      border: 1px solid white;
+    }
+
+
+    svg, img {
+      //padding: 30px;
+      margin-left: 5px;
+      margin-right: 2px;
+      width: 35%;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      polyline,
+      polygon {
+        stroke-width: 5px;
+      }
+
+      @media (max-width: ($mobile - 1px)) {
+        margin-left: 4px;
+      }
+    }
+  }
+
+  &.no-thumbnail {
+    width: 88px;
+    height: 88px;
+
+    .lc-video-player-play-btn {
+      pointer-events: all;
+    }
+  }
+
+  // USED FOR FULLSCREEN
+  &.is-fullscreen {
+    .lc-video-player-video-wrapper {
+      position: fixed;
+      width: 100vw;
+      height: 0px;
+
+      video, iframe {
+        height: 56.25vw; /* 100/56.25 = 560/315 = 1.778 */
+        top: 50%;
+        left: 50%;
+        @include translate(-50%, -50%);
+      }
+    }
+  }
+
+  // USED FOR INLINE
+  &.is-inline {
+    .lc-video-player-video-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0%;
+      visibility: hidden;
+      pointer-events: none;
+      height: 100%;
+
+      video, iframe {
+        width: 100% !important;
+        height: 100% !important;
+        left: 0;
+        top: 0;
+      }
+    }
+  }
+
+  &:hover {
+    .lc-video-player-play-btn {
+      @include transform(translate(-50%, -50%) scale(1.1));
+    }
+  }
+}
+
+#main-video-player-container {
+  pointer-events: none;
+
+  .lc-video-player-video-wrapper {
+    position: fixed;
+    width: 100vw;
+    height: 0px;
+
+    video, iframe {
+      height: 56.25vw; /* 100/56.25 = 560/315 = 1.778 */
+      top: 50%;
+      left: 50%;
+      @include translate(-50%, -50%);
+    }
+  }
+
+  &.active {
+    pointer-events: auto;
+  }
+}
+
+.lc-video-player-video-wrapper {
+  z-index: 20000;
+  background: #000;
+  overflow: hidden;
+  width: 100%;
+
+  &.active {
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  video, iframe {
+    position: absolute;
+    width: 100%;
+  }
+
+  .btn-close {
+    background: url(../images/icons/btn-close.svg) no-repeat;
+    text-decoration: none;
+    display: block;
+    height: 40px;
+    width: 40px;
+    background-size: 40px 40px;
+    margin: 15px auto 0;
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    z-index: 100;
+    cursor: pointer;
+    @include scale(0);
+    @include transition(transform 0.25s $quadOut);
+
+    &.active {
+      @include scale(1);
+
+      &:hover {
+        @include scale(1.1);
+      }
+    }
+
+    @media (max-width: ($mobile - 1px)) {
+      display: none;
+    }
+  }
+
+}

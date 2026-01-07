@@ -1,0 +1,4 @@
+rptalliance_site_settings.config.edit:
+  route_name: rptalliance_site_settings.config
+  title: Edit
+  base_route: rptalliance_site_settings.config

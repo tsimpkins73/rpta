@@ -1,0 +1,4 @@
+access site settings:
+  title: 'Access Site Settings'
+  restrict access: TRUE
+  warning: ''

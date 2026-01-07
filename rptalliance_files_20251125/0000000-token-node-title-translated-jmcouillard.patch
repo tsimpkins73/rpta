@@ -1,0 +1,17 @@
+diff --git a/core/modules/node/src/Hook/NodeTokensHooks.php b/core/modules/node/src/Hook/NodeTokensHooks.php
+index fa3709f..920a43f 100644
+--- a/core/modules/node/src/Hook/NodeTokensHooks.php
++++ b/core/modules/node/src/Hook/NodeTokensHooks.php
+@@ -111,7 +111,11 @@ class NodeTokensHooks {
+             break;
+
+           case 'title':
+-            $replacements[$original] = $node->getTitle();
++            if ($node->hasTranslation($langcode)) {
++              $replacements[$original] = $node->getTranslation($langcode)->getTitle();
++            } else {
++              $replacements[$original] = $node->getTitle();
++            }
+             break;
+
+           case 'body':

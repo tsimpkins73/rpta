@@ -1,0 +1,98 @@
+<?php
+
+use \Drupal\node\NodeInterface;
+use \Drupal\Core\Entity\EntityInterface;
+use \Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use phpDocumentor\Reflection\Types\String_;
+use \Drupal\Core\Cache\Cache;
+
+/**
+ * Implements hook_entity_extra_field_info().
+ */
+
+function rptalliance_extrafields_entity_extra_field_info() {
+  $extra = array();
+
+  // Services
+  $extra['paragraph']['services']['display']['rptalliance_services'] = array(
+    'label' => t('Services'),
+    'weight' => 0,
+  );
+
+  return $extra;
+
+}
+
+/**
+ * Implements hook_theme().
+ */
+function rptalliance_extrafields_theme($existing, $type, $theme, $path) {
+
+  return [
+    'rptalliance_services' => [
+      'variables' => [
+        'columns' => "",
+        'theme_path' => "",
+      ],
+    ],
+  ];
+
+}
+
+/**
+ * Implements hook_paragraph_view().
+ */
+function rptalliance_extrafields_paragraph_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
+  global $base_url;
+  $language = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  $theme_path = \Drupal::service('extension.list.theme')->getPath("rptalliance_v1");
+
+  // Installation services
+  if ($display->getComponent('rptalliance_services')) {
+
+    // Get services
+    $query = \Drupal::entityQuery('node');
+    $query->condition('status', NodeInterface::PUBLISHED);
+    $query->accessCheck(TRUE);
+    $query->condition('type', 'services')->addTag('distinct');
+    $query->sort("field_weight", 'ASC');
+    $entity_ids = $query->execute();
+
+    if (!empty($entity_ids)) {
+      $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($entity_ids);
+      $view_builder = \Drupal::entityTypeManager()->getViewBuilder('node');
+      $views = [];
+
+      foreach ($nodes as $node) {
+        $views[] = $view_builder->view($node, "teaser");
+      }
+
+      $columns = [];
+      if (!empty($views)) {
+        $columns = [
+          array_slice($views, 0, ceil(count($views) / 2)),
+          array_slice($views, ceil(count($views) / 2))
+        ];
+      }
+
+      $build['rptalliance_services'] = [
+        '#theme' => 'rptalliance_services',
+        '#theme_path' => $base_url . "/" . $theme_path,
+        '#columns' => $columns,
+        '#cache' => [
+          'keys' => ['entity_view', 'node', $entity->id()],
+          'contexts' => ['languages', 'url.query_args'],
+          'tags' => ['node_list', 'node_list:services'],
+          'max-age' => Cache::PERMANENT,
+        ]
+      ];
+
+    }
+  }
+
+}
+
+
+
+
+

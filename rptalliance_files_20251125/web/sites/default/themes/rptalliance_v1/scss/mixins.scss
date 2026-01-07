@@ -1,0 +1,373 @@
+@mixin on-event($self: false) {
+  @if $self {
+    &,
+    &:hover,
+    &:active,
+    &:focus {
+      @content;
+    }
+  } @else {
+    &:hover,
+    &:active,
+    &:focus {
+      @content;
+    }
+  }
+}
+
+@mixin unselectable {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  outline: 0;
+}
+
+@mixin selection($color) {
+  ::selection {
+    background: $color;
+  }
+  ::-moz-selection {
+    background: $color;
+  }
+}
+
+@mixin transform($string) {
+  -webkit-transform: $string;
+  -ms-transform: $string;
+  transform: $string;
+}
+
+@mixin scale($scale) {
+  @include transform(scale($scale));
+}
+
+@mixin scaleX($scale) {
+  @include transform(scaleX($scale));
+}
+
+@mixin scaleY($scale) {
+  @include transform(scaleY($scale));
+}
+
+@mixin translate($x, $y) {
+  @include transform(translate($x, $y));
+}
+
+@mixin translate3d($x:0, $y:0, $z:0) {
+  @include transform(translate3d($x, $y, $z));
+}
+
+@mixin rotate($deg) {
+  -webkit-transform: rotate($deg);
+  -moz-transform: rotate($deg);
+  -ms-transform: rotate($deg);
+  -o-transform: rotate($deg);
+}
+
+@mixin skew($x, $y) {
+  @include transform(skew(#{$x}deg, #{$y}deg));
+}
+
+@mixin transform-origin($origin) {
+  -webkit-transform-origin: $origin;
+  -moz-transform-origin: $origin;
+  -ms-transform-origin: $origin;
+  transform-origin: $origin;
+}
+
+@mixin transition($x...) {
+  -webkit-transition: $x;
+  -moz-transition: $x;
+  -ms-transition: $x;
+  transition: $x;
+}
+
+@mixin animation($x...) {
+  -webkit-animation: $x;
+  -moz-animation: $x;
+  -ms-animation: $x;
+  animation: $x;
+}
+
+@mixin animation-duration($x...) {
+  -webkit-animation-duration: $x;
+  -moz-animation-duration: $x;
+  -ms-animation-duration: $x;
+  animation-duration: $x;
+}
+
+@mixin animation-delay($x...) {
+  -webkit-animation-delay: $x;
+  -moz-animation-delay: $x;
+  -ms-animation-delay: $x;
+  animation-delay: $x;
+}
+
+@mixin perspective($value: 1000) {
+  -webkit-perspective: $value;
+  -moz-perspective: $value;
+  -ms-perspective: $value;
+  perspective: $value;
+}
+
+@mixin appearance($value) {
+  -webkit-appearance: $value;
+  -moz-appearance: $value;
+  appearance: $value;
+}
+
+// Border Radius
+@mixin border-radius($radius) {
+  -webkit-border-radius: $radius;
+  -moz-border-radius: $radius;
+  border-radius: $radius;
+}
+
+@mixin gradient($startColor: #eee, $endColor: white) {
+  background-color: $startColor;
+  background: -moz-linear-gradient(top, $startColor 0%, $endColor 100%);
+  background: -webkit-linear-gradient(top, $startColor 0%, $endColor 100%);
+  background: linear-gradient(to bottom, $startColor 0%, $endColor 100%);
+}
+
+@mixin horizontal-gradient($startColor: #eee, $endColor: white) {
+  background-color: $startColor;
+  background: -moz-linear-gradient(left, $startColor 0%, $endColor 100%);
+  background: -webkit-linear-gradient(left, $startColor 0%, $endColor 100%);
+  background: linear-gradient(to right, $startColor 0%, $endColor 100%);
+}
+
+@mixin radial-gradient($startColor: #eee, $endColor: white) {
+  background-color: $startColor;
+  background: -moz-radial-gradient(center, ellipse cover, $startColor 0%, $endColor 100%);
+  background: -webkit-radial-gradient(center, ellipse cover, $startColor 0%, $endColor 100%);
+  background: radial-gradient(ellipse at center, $startColor 0%, $endColor 100%);
+}
+
+@mixin text-shadow($string: 0 1px 3px rgba(0, 0, 0, 0.25)) {
+  text-shadow: $string;
+}
+
+@mixin transition-delay($values...) {
+  -webkit-transition-delay: $values;
+  -moz-transition-delay: $values;
+  -ms-transition-delay: $values;
+  transition-delay: $values;
+}
+
+@mixin transition-duration($values...) {
+  -webkit-transition-duration: $values;
+  -moz-transition-duration: $values;
+  -ms-transition-duration: $values;
+  transition-duration: $values;
+}
+
+@mixin transition-property($values...) {
+  -webkit-transition-property: $values;
+  -moz-transition-property: $values;
+  -ms-transition-property: $values;
+  transition-property: $values;
+}
+
+@mixin custom-close-x($width: 30px, $height: 1px) {
+  &:before,
+  &:after {
+    content: '';
+    width: $width;
+    height: $height;
+    background: $black;
+    @include transition(
+        transform $transitionSpeed $quadOut
+    );
+  }
+
+  &:before {
+    @include rotate(90deg);
+  }
+
+  &.is-active {
+    &:after {
+      @include rotate(45deg);
+    }
+
+    &:before {
+      @include rotate(135deg);
+    }
+  }
+}
+
+@mixin custom-underline($height: 1px, $line-color-start: $white, $text-color-start: $white, $line-color-end: $white, $text-color-end: $white) {
+  display: inline-block;
+  position: relative;
+  text-decoration: none;
+  color: $text-color-start;
+  transition: color 0.3s ease 0s;
+
+  &:after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: $height;
+    width: 0;
+    background-color: $line-color-start;
+    transition: width 0.3s ease 0s, background-color 0.3s ease 0s;
+  }
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+    color: $text-color-end;
+
+    &:after {
+      width: 100%;
+      background-color: $line-color-end;
+    }
+  }
+}
+
+@mixin custom-overlay() {
+  position: relative;
+  display: block;
+
+  .overlay-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include transition(
+        opacity $transitionSpeed $quadOut
+    );
+
+    span.main-button {
+      @include main-button($black, $black, transparent, $black, $black, transparent);
+    }
+  }
+
+  .overlay-image {
+    line-height: 0;
+  }
+
+  &:hover,
+  &:focus {
+    & > div {
+      opacity: 1;
+    }
+  }
+}
+
+@mixin custom-responsive-colors() {
+  &:after {
+    content: "";
+    display: block;
+    height: 3px;
+    background-color: darkred;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+
+    @media (max-width: ($superLargeDesktop - 1px)) {
+      background-color: orangered;
+    }
+
+    @media (max-width: ($largeDesktop - 1px)) {
+      background-color: yellow;
+    }
+
+    @media (max-width: ($tablet - 1px)) {
+      background-color: greenyellow;
+    }
+
+    @media (max-width: ($phablet - 1px)) {
+      background-color: darkturquoise;
+    }
+  }
+}
+
+//@mixin custom-loop( $base-value:@n ; @n ; @unit : px; @j : 1 ;@_s:0 ; @step-size:1  ; @selectorPrefix:~".span-";  @selectorSuffix:~""; @property : width) when not(@n=0) {
+//  @size: @base-value+@_s;
+//  @{selectorPrefix}@{j}@{selectorSuffix} {
+//  @{property} : ~"@{size}@{unit}";
+//}
+//  .custom-loop(@base-value, (@n - 1), @unit, (@j + 1), (@_s+@step-size), @step-size, @selectorPrefix, @selectorSuffix, @property);
+//}
+
+@mixin font-regular() {
+  font-family: 'Roboto', sans-serif;
+  -moz-osx-font-smoothing: grayscale; /* Firefox */
+  -webkit-font-smoothing: antialiased; /* WebKit  */
+  -webkit-tap-highlight-color: transparent;
+}
+
+@mixin font-title() {
+  font-family: 'Roboto', sans-serif;
+  -moz-osx-font-smoothing: grayscale; /* Firefox */
+  -webkit-font-smoothing: antialiased; /* WebKit  */
+  -webkit-tap-highlight-color: transparent;
+}
+
+@mixin default-link($color:$black, $underlineColor:transparent, $hoverColor:$black, $hoverUnderlineColor:$black, $thickness:1px) {
+  &:not(.button) {
+    color: black;
+    text-decoration: none;
+    border-bottom: solid $thickness $underlineColor;
+    @include transition(color $transitionSpeed $quadOut, border $transitionSpeed $quadOut, background $transitionSpeed $quadOut);
+
+    &:hover,
+    &:focus {
+      color: $hoverColor;
+      text-decoration: none;
+    }
+  }
+}
+
+@mixin custom-underline($color: $white) {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 100%;
+  background-color: $color;
+  position: absolute;
+}
+
+@mixin custom-button() {
+  padding: 15px 30px;
+  border: solid 2px transparent;
+  border-radius: 5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: $sizeSmallText;
+  transition: background 0.3s, color 0.3s, border 0.3s;
+  display: inline-block;
+
+  @media (max-width: ($tablet - 1px)) {
+    font-size: $sizeSmallerText;
+  }
+}
+
+@mixin custom-ghost-design() {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent url(../images/outpost-team.png) no-repeat 50% 0;
+  z-index: 100;
+  opacity: 0.3;
+  pointer-events: none;
+
+  @media (max-width: ($largeDesktop - 1px)) {
+    background-size: 100% auto;
+  }
+}

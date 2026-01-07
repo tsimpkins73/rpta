@@ -1,0 +1,15 @@
+{% if data.teams %}
+  <div id="teams-listing">
+    <h4 class="in-view" data-animation="fadeInUp" data-animation-delay="0.2s" data-animation-duration="1.8s">{{ "Founders"  | t }}</h4>
+
+    <div class="teams">
+      {% for column in data.teams %}
+        <div>
+          {% for node in column %}
+            {{ node }}
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

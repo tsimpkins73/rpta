@@ -1,0 +1,7 @@
+<div class="site-settings-socials">
+  {% for key, social in socials %}
+    {% if social %}
+      <a href="{{ social }}" class="{{ key|clean_class }}" target="_blank"><img src="{{ base_path ~ directory }}/images/social/share-{{ key }}.svg" class="svg"></a>
+    {% endif %}
+  {% endfor %}
+</div>

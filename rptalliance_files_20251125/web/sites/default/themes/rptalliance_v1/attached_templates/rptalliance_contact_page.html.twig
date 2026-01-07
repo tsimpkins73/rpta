@@ -1,0 +1,17 @@
+<div id="contact">
+  <div class="content-contact form">
+    {% if data.hero_text %}
+    <div class="info-box in-view" data-animation="fadeInUp" data-animation-delay="0.2s" data-animation-duration="1.8s">
+      {{ data.hero_text | raw }}
+    </div>
+    {% endif %}
+
+    <div class="info-contact in-view" data-animation="fadeInUp" data-animation-delay="0.2s" data-animation-duration="1.8s">
+      <p>{{ 'Have a project in the pipeline? <br> Need engineering support? <br> Or have questions about our services? <br> Get in touch. We’d love to chat about your needs and how we can help. Fill out the form below and we’ll be in touch. ' | t }}</p>
+    </div>
+    <div id="contact-form-wrapper" class="in-view" data-animation="fadeInUp" data-animation-delay="0.2s" data-animation-duration="1.8s">
+      {{ data.form }}
+    </div>
+  </div>
+</div>
+

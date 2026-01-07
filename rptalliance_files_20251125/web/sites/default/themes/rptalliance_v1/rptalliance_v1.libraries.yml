@@ -1,0 +1,32 @@
+global-styling:
+  version: 1.x
+  css:
+    theme:
+      css/styles.css: { weight: 0 }
+      css/libs/swiper.min.css: { }
+      css/libs/jquery-ui.min.css: { }
+
+global-scripts:
+  version: 1.x
+  js:
+    js/libs/css_browser_selector.js: { }
+    js/libs/hc-sticky.js: { }
+    js/libs/anime.min.js: { }
+    js/libs/modernizr.min.js: { }
+    js/libs/in-view.min.js: { }
+    js/libs/particles.min.js: { }
+    js/libs/stats.js: { }
+    js/libs/swiper-bundle.min.js: { }
+    js/libs/jquery.easing.1.3.js: { }
+    js/libs/jquery-ui.min.js: { }
+    js/libs/vivus.min.js: { }
+    js/libs/gsap/gsap.min.js: { }
+    js/libs/gsap/EasePack.min.js: { }
+    js/libs/bootstrap.min.js: { }
+    js/helpers.js: { }
+    js/scroll_effects.js: { }
+    js/anim.js: { }
+    js/script.js: { }
+  dependencies:
+    - core/jquery
+    - core/drupal

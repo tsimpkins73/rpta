@@ -1,0 +1,3 @@
+services:
+  limacharlie_functions:
+    class: '\Drupal\limacharlie_functions\Service\Functions'

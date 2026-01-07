@@ -1,0 +1,31 @@
+// Variables, functions, mixins
+@import 'mixins';
+@import 'variables';
+
+// CSS
+@import "hamburgers";
+
+// Core
+// You should should to use 'skeleton' or 'skeleton-fluid' (not both)
+//@import 'skeleton-fluid';
+@import 'skeleton';
+@import 'skeleton-addons';
+@import 'animate';
+
+// Custom styles - Base
+@import 'fonts';
+@import 'parts/base';
+
+// Custom styles - site parts
+@import 'parts/header';
+@import 'parts/header-menu';
+@import 'parts/footer';
+@import 'parts/form';
+@import 'parts/video-player';
+@import 'parts/slider';
+@import 'parts/login';
+
+// Custom styles - site contents
+@import 'content/basic-page';
+@import 'content/front-page';
+@import 'content/bases-page';

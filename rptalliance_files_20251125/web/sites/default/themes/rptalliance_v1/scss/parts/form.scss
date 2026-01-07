@@ -1,0 +1,370 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+form {
+  margin: 0;
+
+  //-- LABELS
+  label {
+    font-weight: $weightMedium;
+    margin-bottom: 7px;
+  }
+
+  //-- TEXT INPUTS
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 20px;
+    //height: 60px;
+    width: 100%;
+    padding: 12px 15px;
+    //border: 2px solid $white;
+    border-radius: 0;
+    //color: $black;
+    //background-color: $white;
+    margin: 0;
+    @include transition(border $transitionSpeed $quadOut);
+    @include appearance(none);
+
+    @media (max-width: ($tablet - 1px)) {
+      font-size: 16px;
+    }
+
+    &::placeholder {
+      opacity: 0.6;
+      color: $black;
+    }
+
+    &, &:focus {
+      //border: none;
+      outline: none;
+    }
+
+    &:focus::placeholder {
+      opacity: 0;
+    }
+
+    &.error {
+      border: 2px solid $red;
+    }
+
+    option {
+      color: $red;
+      background-color: $white;
+    }
+  }
+
+  textarea {
+    min-height: 250px !important;
+  }
+
+  //-- CHECKBOX
+  input[type="checkbox"] {
+    display: inline-block;
+    width: $checkboxSize;
+    height: $checkboxSize;
+    background-color: transparent;
+    border-radius: 50%;
+    vertical-align: middle;
+    border: 1px solid $black;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    top: 4px;
+    margin-right: 15px;
+
+    &:after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: $checkboxSize - 6;
+      height: $checkboxSize - 6;
+      border-radius: 50%;
+    }
+
+    &:checked {
+
+      &:after {
+        background-color: $black;
+      }
+    }
+  }
+
+  //-- SUBMIT BUTTON
+  div.form-actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  input[type="submit"] {
+    height: auto;
+    line-height: 1;
+    font-size: inherit;
+    padding: 10px;
+    width: 50%;
+    border: 1px $red solid;
+    color: $red;
+
+    &:hover {
+      background-color: $red;
+      color: white;
+      border: 1px solid $red;
+    }
+  }
+
+}
+
+.form-item-subject {
+  position: relative;
+
+  &:after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url("../images/icons/arrow_down_beige.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 20px 20px;
+    @include translate(0, -50%);
+  }
+}
+
+//-- NEWSLETTER FORM (FOOTER)
+#newsletter-form {
+
+  input[type="text"],
+  input[type="email"] {
+    min-height: 44px;
+    margin: 0 0 12px 0;
+    border-radius: 0;
+
+    &::placeholder {
+      text-transform: lowercase;
+    }
+  }
+
+  input[type="submit"] {
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .form-callback {
+    display: none;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+//-- USER LOGIN FORM
+.user-login-form {
+  padding: 0 $padding;
+
+  label {
+    font-weight: $weightLight;
+    margin-bottom: 10px;
+    color: $gray-4;
+  }
+
+  #edit-name--description, #edit-pass--description {
+    color: $gray-4;
+    margin-top: 10px;
+  }
+
+  .form-item {
+    margin-bottom: 35px;
+  }
+
+  /*input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    margin-bottom: 10px;
+    max-width: 400px;
+    font-weight: $weightLight;
+    font-size: 2rem;
+    text-align: center;
+    background-color: white;
+
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid $gray-4;
+    border-radius: 0;
+
+    color: $gray-4;
+    padding: 25px;
+  }*/
+
+  @media (max-width: 840px) {
+    margin: 0 20px 100px 20px;
+  }
+}
+
+//-- LOADER
+.button-holder {
+
+  .ajax-button {
+    display: inline-block;
+    position: relative;
+
+    &:after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: $white;
+      border-radius: 25px;
+      pointer-events: none;
+      opacity: 0;
+      @include transition(opacity $transitionSpeed $quadOut);
+    }
+  }
+
+  .loader {
+    position: absolute;
+    z-index: 2;
+    top: calc(50% - 10px);
+    left: calc(50% - 10px);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $black;
+    background: -moz-linear-gradient(left, $black 10%, rgba(255, 80, 0, 0) 42%);
+    background: -webkit-linear-gradient(left, $black 10%, rgba(255, 80, 0, 0) 42%);
+    background: -o-linear-gradient(left, $black 10%, rgba(255, 80, 0, 0) 42%);
+    background: -ms-linear-gradient(left, $black 10%, rgba(255, 80, 0, 0) 42%);
+    background: linear-gradient(to right, $black 10%, rgba(255, 80, 0, 0) 42%);
+    -webkit-animation: spinning 1.4s infinite linear;
+    animation: spinning 1.4s infinite linear;
+    opacity: 0;
+    pointer-events: none;
+    @include transition(opacity $transitionSpeed $quadOut);
+
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 50%;
+      background-color: $black;
+      border-radius: 100% 0 0 0;
+    }
+
+    &:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: $white;
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+      margin: auto;
+    }
+
+    @-webkit-keyframes spinning {
+      0% {
+        @include rotate(0deg);
+      }
+      100% {
+        @include rotate(360deg);
+      }
+    }
+    @keyframes spinning {
+      0% {
+        @include rotate(0deg);
+      }
+      100% {
+        @include rotate(360deg);
+      }
+    }
+  }
+
+  .cross {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 17px;
+    height: 17px;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    background-image: url("../images/cross.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 17px 17px;
+    @include translate(-50%, -50%);
+    @include transition(opacity $transitionSpeed $quadOut);
+  }
+
+  &:before {
+    // Check mark
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    background-image: url("../images/checkmark.svg");
+    background-size: 40px 40px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    opacity: 0;
+    pointer-events: none;
+    @include translate(-50%, -50%);
+    @include transition(opacity $transitionSpeed $quadOut);
+  }
+
+  &.loading {
+    // Currently loading, waiting for ajax call to finish
+    pointer-events: none;
+
+    .ajax-button:after {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .loader {
+      opacity: 1;
+    }
+
+    /*input[type="submit"].form-submit {
+      @include main-button($black, $white, $white, $black, $white, $white);
+    }*/
+  }
+
+  &.error {
+    pointer-events: none;
+
+    .ajax-button:after {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cross {
+      opacity: 1;
+    }
+
+    /*input[type="submit"].form-submit {
+      @include main-button($black, $white, $white, $black, $white, $white);
+    }*/
+  }
+
+  &.finish {
+  }
+}

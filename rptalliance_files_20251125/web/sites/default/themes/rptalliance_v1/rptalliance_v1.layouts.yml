@@ -1,0 +1,13 @@
+ds_1col_link:
+  label: One column wrapped in link
+  category: Custom Layouts
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: ds_layouts/one-column-link
+  regions:
+    ds_content:
+      label: Content
+
+
+
+

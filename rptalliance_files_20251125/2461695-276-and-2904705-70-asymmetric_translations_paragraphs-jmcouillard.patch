@@ -1,0 +1,277 @@
+diff --git a/paragraphs/paragraphs.module b/paragraphs/paragraphs.module
+index 885955c..29803ed 100644
+--- a/paragraphs/paragraphs.module
++++ b/paragraphs/paragraphs.module
+@@ -128,7 +128,7 @@ function paragraphs_form_entity_form_display_edit_form_alter(&$form, FormStateIn
+ /**
+  * Implements hook_form_FORM_ID_alter().
+  *
+- * Indicate unsupported multilingual paragraphs field configuration.
++ * Indicates not recommended multilingual paragraphs field configuration.
+  */
+ function paragraphs_form_field_config_edit_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+   $field = $form_state->getFormObject()->getEntity();
+@@ -138,23 +138,17 @@ function paragraphs_form_field_config_edit_form_alter(&$form, FormStateInterface
+
+     if ($bundle_is_translatable && $field->getType() === 'entity_reference_revisions' && $field->getSetting('target_type') === 'paragraph') {
+       // This is a translatable ERR field pointing to a paragraph.
+-      $message_display = 'warning';
+-      $message_text = t('Paragraphs fields do not support translation. See the <a href=":documentation">online documentation</a>.', [
++      $message_text = t('The recommended multilingual configuration is to not enable translation on Paragraph fields. See the <a href=":documentation">online documentation</a>.', [
+         ':documentation' => Url::fromUri('https://www.drupal.org/node/2735121')
+           ->toString()
+       ]);
+
+-      if ($form['translatable']['#default_value'] == TRUE) {
+-        $message_display = 'error';
+-      }
+-
+       $form['paragraphs_message'] = [
+-        '#type' => 'container',
+-        '#markup' => $message_text,
+-        '#attributes' => [
+-          'class' => ['messages messages--' . $message_display],
+-        ],
++        '#theme' => 'status_messages',
+         '#weight' => 0,
++        '#message_list' => [
++          'warning' => [$message_text],
++        ],
+       ];
+     }
+   }
+@@ -226,10 +220,7 @@ function paragraphs_module_implements_alter(&$implementations, $hook) {
+ /**
+  * Implements hook_form_FORM_ID_alter().
+  *
+- * Indicate unsupported multilingual paragraphs field configuration.
+- *
+- * Add a warning that paragraph fields can not be translated.
+- * Switch to error if a paragraph field is marked as translatable.
++ * Indicates not recommended multilingual paragraphs field configuration.
+  */
+ function paragraphs_form_language_content_settings_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+   // Without it Paragraphs message are meaningless.
+@@ -238,15 +229,11 @@ function paragraphs_form_language_content_settings_form_alter(&$form, FormStateI
+   }
+
+   $content_translation_manager = \Drupal::service('content_translation.manager');
+-  $message_display = 'warning';
+-  $message_text = t('(* unsupported) Paragraphs fields do not support translation. See the <a href=":documentation">online documentation</a>.', [
++  $message_text = t('(* not recommended) The recommended multilingual configuration is to not enable translation on Paragraph fields. See the <a href=":documentation">online documentation</a>.', [
+     ':documentation' => Url::fromUri('https://www.drupal.org/node/2735121')
+       ->toString()]);
+   $map = \Drupal::service('entity_field.manager')->getFieldMapByFieldType('entity_reference_revisions');
+   foreach ($map as $entity_type_id => $info) {
+-    if (!$content_translation_manager->isEnabled($entity_type_id)) {
+-      continue;
+-    }
+     $field_storage_definitions = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions($entity_type_id);
+
+     /** @var \Drupal\Core\Field\FieldStorageDefinitionInterface  $storage_definition */
+@@ -264,17 +251,11 @@ function paragraphs_form_language_content_settings_form_alter(&$form, FormStateI
+           $bundles = Element::children($form['settings'][$entity_type_id]);
+         }
+         foreach($bundles as $bundle) {
+-          if (!$content_translation_manager->isEnabled($entity_type_id, $bundle)) {
+-            continue;
+-          }
+
+           // Update the label and if the paragraph field is translatable,
+           // display an error message instead of just a warning.
+           if (isset($form['settings'][$entity_type_id][$bundle]['fields'][$name]['#label'])) {
+-            $form['settings'][$entity_type_id][$bundle]['fields'][$name]['#label'] = t('@field_label (* unsupported)', ['@field_label' => $form['settings'][$entity_type_id][$bundle]['fields'][$name]['#label']]);
+-          }
+-          if (!empty($form['settings'][$entity_type_id][$bundle]['fields'][$name]['#default_value'])) {
+-            $message_display = 'error';
++            $form['settings'][$entity_type_id][$bundle]['fields'][$name]['#label'] = t('@field_label (* not recommended)', ['@field_label' => $form['settings'][$entity_type_id][$bundle]['fields'][$name]['#label']]);
+           }
+         }
+       }
+@@ -291,14 +272,13 @@ function paragraphs_form_language_content_settings_form_alter(&$form, FormStateI
+     }
+   }
+
+-  $form['settings']['paragraphs_message'] = array(
+-    '#type' => 'container',
+-    '#markup' => $message_text,
+-    '#attributes' => array(
+-      'class' => array('messages messages--' . $message_display),
+-    ),
++  $form['settings']['paragraphs_message'] = [
++    '#theme' => 'status_messages',
+     '#weight' => 0,
+-  );
++    '#message_list' => [
++      'warning' => [$message_text],
++    ],
++  ];
+ }
+
+ /**
+@@ -521,3 +501,49 @@ function template_preprocess_paragraphs_summary(&$variables) {
+   $variables['behaviors'] = $variables['element']['#summary']['behaviors'];
+   $variables['expanded'] = !empty($variables['element']['#expanded']);
+ }
++
++/**
++ * Assume that a translatable paragraphs field will hold async content. So we
++ * will need to recursively duplicate all paragraphs when the translation object
++ * is created.
++ *
++ * Implements hook_entity_translation_create().
++ */
++function paragraphs_entity_translation_create(\Drupal\Core\Entity\EntityInterface $translation) {
++  foreach ($translation->getFieldDefinitions() as $field_name => $field_definition) {
++    if ($field_definition->getType() == 'entity_reference_revisions' && $field_definition->isTranslatable()) {
++      // Couldn't find any reliable function to get the target_type other then
++      // the raw value from the settings. All functions seemed to return "node"
++      // rather then the correct "paragraph".
++      $target_type = $field_definition->getFieldStorageDefinition()->getSettings()['target_type'];
++      if ($target_type == 'paragraph') {
++        $entity_type_manager = \Drupal::entityTypeManager()->getStorage($target_type);
++        $async_values = [];
++        $values = $translation->get($field_name)->getValue();
++        if (!empty($values) && is_array($values)) {
++          foreach ($values as $value) {
++            if (isset($value['entity'])) {
++              $paragraph = $value['entity'];
++            }
++            elseif (isset($value['target_revision_id'])) {
++              $paragraph = $entity_type_manager->loadRevision($value['target_revision_id']);
++            }
++            elseif (isset($value['target_id'])) {
++              $paragraph = $entity_type_manager->load($value['target_id']);
++            }
++
++            if ($paragraph) {
++              $duplicate = $paragraph->createDuplicate();
++
++              // Clone all sub-paragraphs recursively.
++              paragraphs_entity_translation_create($duplicate);
++
++              $async_values[] = [ 'entity' => $duplicate ];
++            }
++          }
++          $translation->set($field_name, $async_values);
++        }
++      }
++    }
++  }
++}
+diff --git a/paragraphs/src/Plugin/Field/FieldWidget/InlineParagraphsWidget.php b/paragraphs/src/Plugin/Field/FieldWidget/InlineParagraphsWidget.php
+index 005aeda..112cb4f 100644
+--- a/paragraphs/src/Plugin/Field/FieldWidget/InlineParagraphsWidget.php
++++ b/paragraphs/src/Plugin/Field/FieldWidget/InlineParagraphsWidget.php
+@@ -295,7 +295,7 @@ class InlineParagraphsWidget extends WidgetBase {
+       }
+     }
+
+-    if ($paragraphs_entity) {
++    if ($paragraphs_entity instanceof ParagraphInterface) {
+       // Detect if we are translating.
+       $this->initIsTranslating($form_state, $host);
+       $langcode = $this->getCurrentLangcode($form_state, $items);
+@@ -313,6 +313,13 @@ class InlineParagraphsWidget extends WidgetBase {
+           }
+         }
+       }
++      elseif ($items->getFieldDefinition()->isTranslatable()) {
++        // If the field is translatable, host entity translation should refer to
++        // different paragraph entities. So we clone the paragraph.
++        if (!empty($form_state->get('content_translation'))) {
++          $paragraphs_entity = $this->createDuplicateWithSingleLanguage($paragraphs_entity, $langcode);
++        }
++      }
+       else {
+         // Add translation if missing for the target language.
+         if (!$paragraphs_entity->hasTranslation($langcode)) {
+@@ -399,7 +406,7 @@ class InlineParagraphsWidget extends WidgetBase {
+         // Avoid checking delete access for new entities.
+         $delete_access = $paragraphs_entity->isNew() || $paragraphs_entity->access('delete');
+         // Hide the button when translating.
+-        $button_access = $delete_access && !$this->isTranslating;
++        $button_access = $delete_access && (!$this->isTranslating || $items->getFieldDefinition()->isTranslatable());
+         if ($item_mode != 'remove') {
+           $links['remove_button'] = [
+             '#type' => 'submit',
+@@ -937,7 +944,7 @@ class InlineParagraphsWidget extends WidgetBase {
+       $elements['#host'] = $host;
+     }
+
+-    if (($this->realItemCount < $cardinality || $cardinality == FieldStorageDefinitionInterface::CARDINALITY_UNLIMITED) && !$form_state->isProgrammed() && !$this->isTranslating) {
++    if (($this->realItemCount < $cardinality || $cardinality == FieldStorageDefinitionInterface::CARDINALITY_UNLIMITED) && !$form_state->isProgrammed() && (!$this->isTranslating || $this->fieldDefinition->isTranslatable())) {
+       $elements['add_more'] = $this->buildAddActions();
+     }
+
+@@ -1528,4 +1535,48 @@ class InlineParagraphsWidget extends WidgetBase {
+     return FALSE;
+   }
+
++  /**
++   * Clones a paragraph recursively.
++   *
++   * Also, in case of a translatable paragraph, updates its original language
++   * and removes all other translations.
++   *
++   * @param \Drupal\paragraphs\ParagraphInterface $paragraph
++   *   The paragraph entity to clone.
++   * @param string $langcode
++   *   Language code for all the clone entities created.
++   *
++   * @return \Drupal\paragraphs\ParagraphInterface
++   *   New paragraph object with the data from the original paragraph. Not
++   *   saved. All sub-paragraphs are clones as well.
++   */
++  protected function createDuplicateWithSingleLanguage(ParagraphInterface $paragraph, $langcode) {
++    $duplicate = $paragraph->createDuplicate();
++
++    // Clone all sub-paragraphs recursively.
++    foreach ($duplicate->getFields(FALSE) as $field) {
++      // @todo: should we support field collections as well?
++      if ($field->getFieldDefinition()->getType() == 'entity_reference_revisions' && $field->getFieldDefinition()->getTargetEntityTypeId() == 'paragraph') {
++        foreach ($field as $item) {
++          $item->entity = $this->createDuplicateWithSingleLanguage($item->entity, $langcode);
++        }
++      }
++    }
++
++    // Change the original language and remove possible translations.
++    if ($duplicate->isTranslatable()) {
++      $duplicate->set('langcode', $langcode);
++      foreach ($duplicate->getTranslationLanguages(FALSE) as $language) {
++        try {
++          $duplicate->removeTranslation($language->getId());
++        }
++        catch (\InvalidArgumentException $e) {
++          // Should never happen.
++        }
++      }
++    }
++
++    return $duplicate;
++  }
++
+ }
+diff --git a/paragraphs/src/Plugin/Field/FieldWidget/ParagraphsWidget.php b/paragraphs/src/Plugin/Field/FieldWidget/ParagraphsWidget.php
+index bf8633a..48c72b9 100644
+--- a/paragraphs/src/Plugin/Field/FieldWidget/ParagraphsWidget.php
++++ b/paragraphs/src/Plugin/Field/FieldWidget/ParagraphsWidget.php
+@@ -508,7 +508,7 @@ class ParagraphsWidget extends WidgetBase {
+       if (\Drupal::moduleHandler()->moduleExists('content_translation')) {
+         $manager = \Drupal::service('content_translation.manager');
+         $settings = $manager->getBundleTranslationSettings('paragraph', $paragraphs_entity->getParagraphType()->id());
+-        if (!empty($settings['untranslatable_fields_hide']) && $this->isTranslating) {
++        if (!empty($settings['untranslatable_fields_hide']) && $this->isTranslating && !$items->getFieldDefinition()->isTranslatable()) {
+           $translating_force_close = TRUE;
+           $display = EntityFormDisplay::collectRenderDisplay($paragraphs_entity, $this->getSetting('form_display_mode'));
+           // Check if the paragraph has translatable fields.
+@@ -3057,7 +3057,7 @@ class ParagraphsWidget extends WidgetBase {
+    *   TRUE if we can allow reference changes, otherwise FALSE.
+    */
+   protected function allowReferenceChanges() {
+-    return !$this->isTranslating;
++    return !$this->isTranslating || $this->fieldDefinition->isTranslatable();
+   }
+
+   /**

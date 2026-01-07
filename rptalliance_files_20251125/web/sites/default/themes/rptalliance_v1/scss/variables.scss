@@ -1,0 +1,97 @@
+// COLORS
+$white: #FFFFFF;
+$light-gray0: #bebebe;
+$light-gray1: #808182;
+$light-gray2: #5C5C5d;
+$gray1: #474748;
+$gray2: #3E3E3F;
+$dark-gray1: #272728;
+$dark-gray2: #1D1D1F;
+$dark-gray3: #171819;
+$black: #131313; // faux noir
+// colors
+$gray-1: #D5D5D5;
+$gray-2: #999999;
+$gray-3: #666666;
+$gray-4: #434343;
+$red: #ED2F3C;
+$bg-gray: #F3F3F3;
+
+// FONTS
+// family
+$mainFont: "Roboto", sans-serif;
+
+// sizes : see responsive-text.scss
+$sizeH1: 60px;
+$sizeH2: 38px;
+$sizeH3: 24px;
+$sizeH4: 20px;
+$sizeH5: 18px;
+$sizeH6: 16px;
+
+$sizeText: 16px;
+$sizeSmallText: 14px;
+$sizeSmallerText: 12px;
+
+// weights
+$weightThin: 100;
+$weightLight: 300;
+$weightNormal: normal;
+$weightMedium: 500;
+$weightSemiBold: 600;
+$weightBold: bold;
+$weightExtraBold: 800;
+$weightBlack: 900;
+
+// LAYOUT
+// general
+$padding: 30px;
+$headerHeight: 60px;
+$margin-bottom: 120px;
+
+// containers
+$layoutWidth: 1520px;
+$smallLayoutWidth: 950px;
+$maxWidth: 1140px;
+$maxWidthLarge: 1640px;
+$maxWidthLarger: 1920px;
+
+// FORMS
+$checkboxSize: 22px;
+
+// BREAKPOINTS
+$smallmobile: 360px;
+$mobile: 550px;
+$phablet: 800px;
+$tablet: 1000px;
+$smallDesktop: 1300px;
+$mediumDesktop: 1600px;
+$largeDesktop: 1800px;
+$largerDesktop: 2000px;
+$superLargeDesktop: 2200px;
+
+// When mobile menu starts
+$headerBreak: $tablet;
+$fullWidth: $mobile;
+
+// ANIMATIONS
+// animation speeds
+$fasterTransitionSpeed: 0.15s;
+$transitionSpeed: 0.25s;
+$longerTransitionSpeed: 0.4s;
+
+// easing
+$quadIn: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+$quadOut: cubic-bezier(0.250, 0.460, 0.450, 0.940);
+$quadInOut: cubic-bezier(0.455, 0.030, 0.515, 0.955);
+$easeInOutCubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+$backOut: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+$elastic: cubic-bezier(0.6, 0, 0.75, 0.75);
+$easeOutExpo: cubic-bezier(0.19, 1, 0.22, 1);
+$easeInOut: cubic-bezier(0.86, 0.36, 0.33, 0.84);
+
+// Z-INDEXES
+$headerIndex: 51;
+$menuIndex: 50;
+$hamburgerIndex: 52;
+$logoIndex: 53;

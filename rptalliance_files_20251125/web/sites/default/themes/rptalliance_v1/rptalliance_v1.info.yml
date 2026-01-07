@@ -1,0 +1,35 @@
+name: RPT Allicance v1
+type: theme
+base theme: classy
+description: 'Custom website theme.'
+core: 8.x
+core_version_requirement: ^10 || ^11
+
+dependencies:
+  - classy:classy
+
+# available to every page presented by the theme
+libraries:
+  - rptalliance_v1/global-styling
+  - rptalliance_v1/global-scripts
+
+regions:
+  highlighted: Highlighted
+  help: Help
+  header: Header
+  header_menu: Header Menu
+  content: Content
+  page_top: 'Page top'
+  after_content: 'After Content'
+  footer: 'Footer'
+  page_bottom: 'Page bottom'
+  bottom: 'Bottom'
+  footer_first_column: 'Footer First Column'
+  footer_second_column: 'Footer Second Column'
+  footer_third_column: 'Footer Third Column'
+  footer_fourth_column: 'Footer Fourth Column'
+  footer_fifth_column: 'Footer Fifth Column'
+
+
+ckeditor5-stylesheets:
+  - css/limacharlie-ckeditor5.css

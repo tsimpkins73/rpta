@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Display Entity View
+ *
+ * Available variables:
+ * - content: The render array which contains the layout
+ * - content["#bundle"]: Entity bundle
+ * - content["#view_mode"]: Entity view mode
+ */
+#}
+{% set classes = [
+  'entity-wrapper',
+] %}
+
+<div{{ attributes.addClass(classes) }}>
+  {{ content }}
+</div>

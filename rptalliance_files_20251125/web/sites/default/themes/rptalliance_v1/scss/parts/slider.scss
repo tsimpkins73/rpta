@@ -1,0 +1,110 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+.slider-container {
+  position: relative;
+
+  .overflow-container {
+    overflow: hidden;
+  }
+
+  .swiper-container {
+    // Prevent slider image from being on top of each other on load.
+    &:not(.swiper-ready) {
+      > .field-items > .field-item {
+        @include transition(opacity $transitionSpeed $quadOut);
+
+        /*&:not(:first-child) {
+          opacity: 0;
+        }*/
+      }
+    }
+
+    &.swiper-ready > .field-items > .field-item:not(:first-child) {
+      opacity: 1;
+    }
+  }
+
+  .swiper-slide {
+    height: auto;
+  }
+
+  .swiper-pagination {
+    line-height: 0;
+    bottom: 50px !important;
+    width: auto !important;
+    left: 50% !important;
+    @include translate(-50%, 0);
+
+    .swiper-pagination-bullet {
+      width: 14px;
+      height: 14px;
+      outline: none;
+      margin: 0 5px !important;
+      background-color: transparent;
+      border: 1px solid $white;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active {
+      background-color: $white;
+    }
+
+    &.disabled {
+      display: none !important;
+    }
+  }
+
+  .button-prev,
+  .button-next {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    width: 63px;
+    height: 63px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    @include translate(0, -50%);
+    @include transition(opacity $transitionSpeed $quadOut);
+
+    &.swiper-button-disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:after {
+      content: "";
+      display: inline-block;
+      width: 63px;
+      height: 63px;
+      background-size: 63px 63px;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+  }
+
+  .button-prev {
+    left: 0;
+
+    &:after {
+      background-image: url("../images/icons/arrow-right.svg");
+      @include rotate(-180deg);
+    }
+  }
+
+  .button-next {
+    right: 0;
+
+    &:after {
+      background-image: url("../images/icons/arrow-right.svg");
+    }
+  }
+
+  // RESPONSIVE
+  @media (max-width: ($phablet - 1px)) {
+    .swiper-pagination {
+      bottom: 25px !important;
+    }
+  }
+}

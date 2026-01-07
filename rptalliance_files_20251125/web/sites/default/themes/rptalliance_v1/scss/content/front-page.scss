@@ -1,0 +1,193 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+body.path-frontpage {
+
+  .paragraph--type-wide-image-with-centered-text {
+    .field-type-image {
+      width: 100%;
+      height: 100%;
+
+      .field-items {
+        height: 85vh;
+
+        .field-item {
+          height: 100%;
+
+          img {
+            object-fit: cover;
+          }
+        }
+      }
+    }
+
+    .field-type-link {
+
+      a {
+        @include custom-button();
+        border-color: $red;
+
+        &:hover {
+          background: $red;
+        }
+      }
+
+    }
+
+    @media (max-width: ($mobile - 1px)) {
+      height: 75vh;
+
+      .field-type-image .field-items {
+        height: 100%;
+      }
+    }
+  }
+
+  .paragraph--type-block-with-square {
+    background: linear-gradient(to bottom,
+      $bg-gray 45%, white 45%);
+
+    @media (max-width: ($tablet - 1px)) {
+      background: linear-gradient(to bottom,
+        $bg-gray 60%, white 60%);
+    }
+
+    h2 {
+      margin-bottom: 30px;
+    }
+  }
+
+  div#partners-listing {
+    position: relative;
+    background-color: $bg-gray;
+    overflow: hidden;
+
+    > *:not(.pipe) {
+      position: relative;
+      z-index: 1;
+    }
+
+    h4 {
+      font-size: $sizeH5;
+      color: $gray-3;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5% 10%;
+
+      @media (max-width: ($tablet - 1px)) {
+        padding: 10% 10% 5% 10%;
+      }
+
+      @media (max-width: ($mobile - 1px)) {
+        text-align: center;
+      }
+
+      &::after {
+        content: "";
+        display: inline-block;
+        height: 0.5em;
+        vertical-align: bottom;
+        width: 80%;
+        margin-right: -100%;
+        margin-left: 50px;
+        border-top: 1px solid #707070;
+
+        @media (max-width: ($largeDesktop - 1px)) {
+          width: 70%;
+        }
+
+        @media (max-width: ($smallDesktop - 1px)) {
+          width: 60%;
+        }
+
+        @media (max-width: ($tablet - 1px)) {
+          width: 50%;
+        }
+
+        @media (max-width: ($mobile - 1px)) {
+          width: 100%;
+          margin-left: 0;
+          display: flex;
+          margin-top: 10px;
+        }
+      }
+    }
+
+    div.pipe {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+
+        &.parallax-enabled {
+          @include scale(1.05);
+          transform-origin: bottom;
+        }
+      }
+    }
+
+    div.partners {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-bottom: 10%;
+
+      & > div {
+        padding: 0 60px;
+
+        @media (max-width: ($mobile - 1px)) {
+          padding: 15px 10px;
+        }
+      }
+    }
+
+    div.contact {
+      position: relative;
+      z-index: 5;
+      background: white;
+      width: 50vw;
+      margin: 0 auto;
+      text-align: center;
+      padding: 10%;
+
+      @media (max-width: ($tablet - 1px)) {
+        width: 70vw;
+      }
+
+      @media (max-width: ($mobile - 1px)) {
+        width: 90vw;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+      }
+
+      p {
+        line-height: 40px;
+        @media (max-width: ($mobile - 1px)) {
+          line-height: 25px;
+        }
+      }
+
+      a {
+        color: $red;
+      }
+
+      > a {
+        color: $gray-4;
+        @include custom-button();
+        border-color: $red;
+
+        &:hover {
+          background: $red;
+          color: white;
+        }
+      }
+
+    }
+  }
+}

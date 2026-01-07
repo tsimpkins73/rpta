@@ -1,0 +1,12 @@
+name: RPTAlliance - Reseaux Sociaux
+type: module
+description: Provide site custom settings.
+package: Lima Charlie
+
+core: 8.x
+core_version_requirement: ^10 || ^11
+
+dependencies:
+  - block
+
+configure: rptalliance_site_settings.config

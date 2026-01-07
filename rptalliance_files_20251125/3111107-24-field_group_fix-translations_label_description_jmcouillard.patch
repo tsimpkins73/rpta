@@ -1,0 +1,139 @@
+diff --git a/field_group/includes/field_ui.inc b/field_group/includes/field_ui.inc
+index 3654839..909283b 100644
+--- a/field_group/includes/field_ui.inc
++++ b/field_group/includes/field_ui.inc
+@@ -183,7 +183,7 @@ function field_group_field_ui_display_form_alter(&$form, FormStateInterface $for
+       '#region_callback' => 'field_group_display_overview_row_region',
+       '#js_settings' => ['rowHandler' => 'group'],
+       'human_name' => [
+-        '#markup' => $group->label,
++        '#markup' => t($group->label),
+         '#prefix' => '<span class="group-label">',
+         '#suffix' => '</span>',
+       ],
+diff --git a/field_group/modules/field_group_accordion/src/Plugin/field_group/FieldGroupFormatter/AccordionItem.php b/field_group/modules/field_group_accordion/src/Plugin/field_group/FieldGroupFormatter/AccordionItem.php
+index f598a6f..36528d9 100644
+--- a/field_group/modules/field_group_accordion/src/Plugin/field_group/FieldGroupFormatter/AccordionItem.php
++++ b/field_group/modules/field_group_accordion/src/Plugin/field_group/FieldGroupFormatter/AccordionItem.php
+@@ -6,6 +6,7 @@ use Drupal\Component\Utility\Html;
+ use Drupal\Component\Utility\Xss;
+ use Drupal\Core\Render\Markup;
+ use Drupal\field_group\FieldGroupFormatterBase;
++use Drupal\Core\StringTranslation\TranslatableMarkup;
+
+ /**
+  * Plugin implementation of the 'accordion_item' formatter.
+@@ -37,7 +38,7 @@ class AccordionItem extends FieldGroupFormatterBase {
+     $element += [
+       '#type' => 'field_group_accordion_item',
+       '#effect' => $this->getSetting('effect'),
+-      '#title' => $this->getSetting('label_as_html') ? Markup::create(Xss::filterAdmin($this->getLabel())) : Markup::create(Html::escape($this->getLabel())),
++      '#title' => $this->getSetting('label_as_html') ? new TranslatableMarkup(Xss::filterAdmin($this->getLabel())) : new TranslatableMarkup(Html::escape($this->getLabel())),
+       // Prevent \Drupal\content_translation\ContentTranslationHandler::addTranslatabilityClue()
+       // from adding an incorrect suffix to the field group title.
+       '#multilingual' => TRUE,
+diff --git a/field_group/src/Plugin/field_group/FieldGroupFormatter/Details.php b/field_group/src/Plugin/field_group/FieldGroupFormatter/Details.php
+index 3fa04af..dd23daf 100644
+--- a/field_group/src/Plugin/field_group/FieldGroupFormatter/Details.php
++++ b/field_group/src/Plugin/field_group/FieldGroupFormatter/Details.php
+@@ -6,6 +6,7 @@ use Drupal\Component\Utility\Html;
+ use Drupal\Component\Utility\Xss;
+ use Drupal\Core\Render\Markup;
+ use Drupal\field_group\FieldGroupFormatterBase;
++use Drupal\Core\StringTranslation\TranslatableMarkup;
+
+ /**
+  * Plugin implementation of the 'details' formatter.
+@@ -29,7 +30,7 @@ class Details extends FieldGroupFormatterBase {
+
+     $element += [
+       '#type' => 'details',
+-      '#title' => $this->getSetting('label_as_html') ? Markup::create(Xss::filterAdmin($this->getLabel())) : Markup::create(Html::escape($this->getLabel())),
++      '#title' => $this->getSetting('label_as_html') ? new TranslatableMarkup(Xss::filterAdmin($this->getLabel())) : new TranslatableMarkup(Html::escape($this->getLabel())),
+       '#open' => $this->getSetting('open'),
+       '#show_empty_fields' => $this->getSetting('show_empty_fields'),
+       '#description' => $this->getSetting('description'),
+diff --git a/field_group/src/Plugin/field_group/FieldGroupFormatter/Fieldset.php b/field_group/src/Plugin/field_group/FieldGroupFormatter/Fieldset.php
+index 09ad1cf..02a3425 100644
+--- a/field_group/src/Plugin/field_group/FieldGroupFormatter/Fieldset.php
++++ b/field_group/src/Plugin/field_group/FieldGroupFormatter/Fieldset.php
+@@ -6,6 +6,7 @@ use Drupal\Component\Utility\Html;
+ use Drupal\Component\Utility\Xss;
+ use Drupal\Core\Render\Markup;
+ use Drupal\field_group\FieldGroupFormatterBase;
++use Drupal\Core\StringTranslation\TranslatableMarkup;
+
+ /**
+  * Plugin implementation of the 'fieldset' formatter.
+@@ -29,7 +30,7 @@ class Fieldset extends FieldGroupFormatterBase {
+
+     $element += [
+       '#type' => 'fieldset',
+-      '#title' => $this->getSetting('label_as_html') ? Markup::create(Xss::filterAdmin($this->getLabel())) : Markup::create(Html::escape($this->getLabel())),
++      '#title' => $this->getSetting('label_as_html') ? new TranslatableMarkup(Xss::filterAdmin($this->getLabel())) : new TranslatableMarkup(Html::escape($this->getLabel())),
+       '#attributes' => [],
+       '#description' => $this->getSetting('description'),
+       '#description_display' => 'after',
+diff --git a/field_group/src/Plugin/field_group/FieldGroupFormatter/HtmlElement.php b/field_group/src/Plugin/field_group/FieldGroupFormatter/HtmlElement.php
+index 66a1104..b21d716 100644
+--- a/field_group/src/Plugin/field_group/FieldGroupFormatter/HtmlElement.php
++++ b/field_group/src/Plugin/field_group/FieldGroupFormatter/HtmlElement.php
+@@ -9,6 +9,7 @@ use Drupal\Core\Render\Markup;
+ use Drupal\Core\Template\Attribute;
+ use Drupal\field_group\Element\HtmlElement as HtmlElementRenderElement;
+ use Drupal\field_group\FieldGroupFormatterBase;
++use Drupal\Core\StringTranslation\TranslatableMarkup;
+
+ /**
+  * Plugin implementation of the 'html_element' formatter.
+@@ -74,7 +75,7 @@ class HtmlElement extends FieldGroupFormatterBase {
+     $element['#attributes'] = $element_attributes;
+     if ($this->getSetting('show_label')) {
+       $element['#title_element'] = $this->getSetting('label_element');
+-      $element['#title'] = $this->getSetting('label_as_html') ? Markup::create(Xss::filterAdmin($this->getLabel())) : Markup::create(Html::escape($this->getLabel()));
++      $element['#title'] = $this->getSetting('label_as_html') ? new TranslatableMarkup(Xss::filterAdmin($this->getLabel())) : new TranslatableMarkup(Html::escape($this->getLabel()));
+       // Prevent \Drupal\content_translation\ContentTranslationHandler::addTranslatabilityClue()
+       // from adding an incorrect suffix to the field group title.
+       $element['#multilingual'] = TRUE;
+diff --git a/field_group/src/Plugin/field_group/FieldGroupFormatter/Tab.php b/field_group/src/Plugin/field_group/FieldGroupFormatter/Tab.php
+index 4135a29..ee29ba9 100644
+--- a/field_group/src/Plugin/field_group/FieldGroupFormatter/Tab.php
++++ b/field_group/src/Plugin/field_group/FieldGroupFormatter/Tab.php
+@@ -6,6 +6,7 @@ use Drupal\Component\Utility\Html;
+ use Drupal\Component\Utility\Xss;
+ use Drupal\Core\Render\Markup;
+ use Drupal\field_group\FieldGroupFormatterBase;
++use Drupal\Core\StringTranslation\TranslatableMarkup;
+
+ /**
+  * Plugin implementation of the 'tab' formatter.
+@@ -36,7 +37,7 @@ class Tab extends FieldGroupFormatterBase {
+
+     $add = [
+       '#type' => 'details',
+-      '#title' => $this->getSetting('label_as_html') ? Markup::create(Xss::filterAdmin($this->getLabel())) : Markup::create(Html::escape($this->getLabel())),
++      '#title' => $this->getSetting('label_as_html') ? new TranslatableMarkup(Xss::filterAdmin($this->getLabel())) : new TranslatableMarkup(Html::escape($this->getLabel())),
+       '#description' => $this->getSetting('description'),
+       '#group' => $this->group->parent_name,
+     ];
+diff --git a/field_group/src/Plugin/field_group/FieldGroupFormatter/Tabs.php b/field_group/src/Plugin/field_group/FieldGroupFormatter/Tabs.php
+index 5218a43..e6c244e 100644
+--- a/field_group/src/Plugin/field_group/FieldGroupFormatter/Tabs.php
++++ b/field_group/src/Plugin/field_group/FieldGroupFormatter/Tabs.php
+@@ -9,6 +9,7 @@ use Drupal\Core\Render\Element\VerticalTabs;
+ use Drupal\Core\Render\Markup;
+ use Drupal\field_group\Element\HorizontalTabs;
+ use Drupal\field_group\FieldGroupFormatterBase;
++use Drupal\Core\StringTranslation\TranslatableMarkup;
+
+ /**
+  * Plugin implementation of the 'horizontal_tabs' formatter.
+@@ -47,7 +48,7 @@ class Tabs extends FieldGroupFormatterBase {
+
+     // By default tabs don't have titles but you can override it in the theme.
+     if ($this->getLabel()) {
+-      $element['#title'] = $this->getSetting('label_as_html') ? Markup::create(Xss::filterAdmin($this->getLabel())) : Markup::create(Html::escape($this->getLabel()));
++      $element['#title'] = $this->getSetting('label_as_html') ? new TranslatableMarkup(Xss::filterAdmin($this->getLabel())) : new TranslatableMarkup(Html::escape($this->getLabel()));
+     }
+
+     $element += [

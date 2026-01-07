@@ -1,0 +1,477 @@
+/* #Base 960 Grid
+================================================== */
+
+.container {
+  position: relative;
+  width: 960px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.container .column,
+.container .columns {
+  float: left;
+  display: inline;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.row {
+  margin-bottom: 20px;
+}
+
+
+/* #Additional grid (created by Jean-Maxime Couillard)
+================================================== */
+
+$skeletonWidth: 100%;
+$skeletonCol: $skeletonWidth / 16;
+$skeletonGap: 3%;
+
+@media only screen and (min-width: 768px) {
+
+  .container {
+    position: relative;
+    width: $skeletonWidth;
+    margin: 0 auto;
+    padding: 0;
+  }
+  .container .column,
+  .container .columns {
+    float: left;
+    display: inline;
+    margin-left: $skeletonGap / 2;
+    margin-right: $skeletonGap / 2;
+  }
+  .row {
+    margin-bottom: $skeletonGap;
+  }
+
+  /* Nested Column Classes */
+  .column.alpha, .columns.alpha {
+    margin-left: 0;
+  }
+  .column.omega, .columns.omega {
+    margin-right: 0;
+  }
+
+  /* Base Grid */
+  .container .one.column,
+  .container .one.columns {
+    width: $skeletonCol - $skeletonGap;
+  }
+  .container .two.columns {
+    width: $skeletonCol * 2 - $skeletonGap;
+  }
+  .container .three.columns {
+    width: $skeletonCol * 3 - $skeletonGap;
+  }
+  .container .four.columns {
+    width: $skeletonCol * 4 - $skeletonGap;
+  }
+  .container .five.columns {
+    width: $skeletonCol * 5 - $skeletonGap;
+  }
+  .container .six.columns {
+    width: $skeletonCol * 6 - $skeletonGap;
+  }
+  .container .seven.columns {
+    width: $skeletonCol * 7 - $skeletonGap;
+  }
+  .container .eight.columns {
+    width: $skeletonCol * 8 - $skeletonGap;
+  }
+  .container .nine.columns {
+    width: $skeletonCol * 9 - $skeletonGap;
+  }
+  .container .ten.columns {
+    width: $skeletonCol * 10 - $skeletonGap;
+  }
+  .container .eleven.columns {
+    width: $skeletonCol * 11 - $skeletonGap;
+  }
+  .container .twelve.columns {
+    width: $skeletonCol * 12 - $skeletonGap;
+  }
+  .container .thirteen.columns {
+    width: $skeletonCol * 13 - $skeletonGap;
+  }
+  .container .fourteen.columns {
+    width: $skeletonCol * 14 - $skeletonGap;
+  }
+  .container .fifteen.columns {
+    width: $skeletonCol * 15 - $skeletonGap;
+  }
+  .container .sixteen.columns {
+    width: $skeletonCol * 16 - $skeletonGap;
+  }
+
+  .container .one-third.column {
+    width: $skeletonWidth/3 - $skeletonGap
+  }
+  .container .two-thirds.column {
+    width: ($skeletonWidth/3)*2 - $skeletonGap
+  }
+
+  /* Alpha OR Omega */
+  .container .one.column.alpha,
+  .container .one.columns.alpha,
+  .container .one.column.omega,
+  .container .one.columns.omega {
+    width: $skeletonCol - $skeletonGap/2;
+  }
+  .container .two.columns.alpha,
+  .container .two.columns.omega {
+    width: $skeletonCol * 2 - $skeletonGap/2;
+  }
+  .container .three.columns.alpha,
+  .container .three.columns.omega {
+    width: $skeletonCol * 3 - $skeletonGap/2;
+  }
+  .container .four.columns.alpha
+  .container .four.columns.omega {
+    width: $skeletonCol * 4 - $skeletonGap/2;
+  }
+  .container .five.columns.alpha,
+  .container .five.columns.omega {
+    width: $skeletonCol * 5 - $skeletonGap/2;
+  }
+  .container .six.columns.alpha,
+  .container .six.columns.omega {
+    width: $skeletonCol * 6 - $skeletonGap/2;
+  }
+  .container .seven.columns.alpha,
+  .container .seven.columns.omega {
+    width: $skeletonCol * 7 - $skeletonGap/2;
+  }
+  .container .eight.columns.alpha,
+  .container .eight.columns.omega {
+    width: $skeletonCol * 8 - $skeletonGap/2;
+  }
+  .container .nine.columns.alpha,
+  .container .nine.columns.omega {
+    width: $skeletonCol * 9 - $skeletonGap/2;
+  }
+  .container .ten.columns.alpha,
+  .container .ten.columns.omega {
+    width: $skeletonCol * 10 - $skeletonGap/2;
+  }
+  .container .eleven.columns.alpha,
+  .container .eleven.columns.omega {
+    width: $skeletonCol * 11 - $skeletonGap/2;
+  }
+  .container .twelve.columns.alpha,
+  .container .twelve.columns.omega {
+    width: $skeletonCol * 12 - $skeletonGap/2;
+  }
+  .container .thirteen.columns.alpha,
+  .container .thirteen.columns.omega {
+    width: $skeletonCol * 13 - $skeletonGap/2;
+  }
+  .container .fourteen.columns.alpha,
+  .container .fourteen.columns.omega {
+    width: $skeletonCol * 14 - $skeletonGap/2;
+  }
+  .container .fifteen.columns.alpha,
+  .container .fifteen.columns.omega {
+    width: $skeletonCol * 15 - $skeletonGap/2;
+  }
+  .container .sixteen.columns.alpha,
+  .container .sixteen.columns.omega {
+    width: $skeletonCol * 16 - $skeletonGap/2;
+  }
+
+  .container .one-third.column.alpha,
+  .container .one-third.column.omega {
+    width: $skeletonWidth/3 - $skeletonGap/2
+  }
+  .container .two-thirds.column.alpha,
+  .container .two-thirds.column.omega {
+    width: ($skeletonWidth/3)*2 - $skeletonGap/2
+  }
+
+
+  /* Alpha AND Omega */
+  .container .one.column.alpha.omega,
+  .container .one.columns.alpha.omega {
+    width: $skeletonCol;
+  }
+  .container .two.columns.alpha.omega {
+    width: $skeletonCol * 2;
+  }
+  .container .three.columns.alpha.omega {
+    width: $skeletonCol * 3;
+  }
+  .container .four.columns.alpha.omega {
+    width: $skeletonCol * 4;
+  }
+  .container .five.columns.alpha.omega {
+    width: $skeletonCol * 5;
+  }
+  .container .six.columns.alpha.omega {
+    width: $skeletonCol * 6;
+  }
+  .container .seven.columns.alpha.omega {
+    width: $skeletonCol * 7;
+  }
+  .container .eight.columns.alpha.omega {
+    width: $skeletonCol * 8;
+  }
+  .container .nine.columns.alpha.omega {
+    width: $skeletonCol * 9;
+  }
+  .container .ten.columns.alpha.omega {
+    width: $skeletonCol * 10;
+  }
+  .container .eleven.columns.alpha.omega {
+    width: $skeletonCol * 11;
+  }
+  .container .twelve.columns.alpha.omega {
+    width: $skeletonCol * 12;
+  }
+  .container .thirteen.columns.alpha.omega {
+    width: $skeletonCol * 13;
+  }
+  .container .fourteen.columns.alpha.omega {
+    width: $skeletonCol * 14;
+  }
+  .container .fifteen.columns.alpha.omega {
+    width: $skeletonCol * 15;
+  }
+  .container .sixteen.columns.alpha.omega {
+    width: $skeletonCol * 16;
+  }
+
+  .container .one-third.column.alpha.omega {
+    width: $skeletonWidth/3
+  }
+  .container .two-thirds.column.alpha.omega {
+    width: ($skeletonWidth/3)*2
+  }
+
+
+  /* Offsets */
+  .container .offset-by-one {
+    padding-left: $skeletonCol;
+  }
+  .container .offset-by-two {
+    padding-left: $skeletonCol * 2;
+  }
+  .container .offset-by-three {
+    padding-left: $skeletonCol * 3;
+  }
+  .container .offset-by-four {
+    padding-left: $skeletonCol * 4;
+  }
+  .container .offset-by-five {
+    padding-left: $skeletonCol * 5;
+  }
+  .container .offset-by-six {
+    padding-left: $skeletonCol * 6;
+  }
+  .container .offset-by-seven {
+    padding-left: $skeletonCol * 7;
+  }
+  .container .offset-by-eight {
+    padding-left: $skeletonCol * 8;
+  }
+  .container .offset-by-nine {
+    padding-left: $skeletonCol * 9;
+  }
+  .container .offset-by-ten {
+    padding-left: $skeletonCol * 10;
+  }
+  .container .offset-by-eleven {
+    padding-left: $skeletonCol * 11;
+  }
+  .container .offset-by-twelve {
+    padding-left: $skeletonCol * 12;
+  }
+  .container .offset-by-thirteen {
+    padding-left: $skeletonCol * 13;
+  }
+  .container .offset-by-fourteen {
+    padding-left: $skeletonCol * 14;
+  }
+  .container .offset-by-fifteen {
+    padding-left: $skeletonCol * 15;
+  }
+  .container .offset-by-third {
+    padding-left: $skeletonWidth/3
+  }
+
+}
+
+@media only screen and (max-width: 767px) {
+
+  .container {
+    width: 100%;
+  }
+  .container .columns,
+  .container .column {
+    margin: 0;
+    margin-left: $skeletonGap / 2;
+    margin-right: $skeletonGap / 2;
+  }
+
+  /* Nested Column Classes */
+  .column.alpha, .columns.alpha {
+    margin-left: 0;
+  }
+  .column.omega, .columns.omega {
+    margin-right: 0;
+  }
+
+  .container .one.column,
+  .container .one.columns,
+  .container .two.columns,
+  .container .three.columns,
+  .container .four.columns,
+  .container .five.columns,
+  .container .six.columns,
+  .container .seven.columns,
+  .container .eight.columns,
+  .container .nine.columns,
+  .container .ten.columns,
+  .container .eleven.columns,
+  .container .twelve.columns,
+  .container .thirteen.columns,
+  .container .fourteen.columns,
+  .container .fifteen.columns,
+  .container .sixteen.columns,
+  .container .one-third.column,
+  .container .two-thirds.column {
+    width: $skeletonWidth - $skeletonGap;
+  }
+
+  /* Offsets */
+  .container .offset-by-one,
+  .container .offset-by-two,
+  .container .offset-by-three,
+  .container .offset-by-four,
+  .container .offset-by-five,
+  .container .offset-by-six,
+  .container .offset-by-seven,
+  .container .offset-by-eight,
+  .container .offset-by-nine,
+  .container .offset-by-ten,
+  .container .offset-by-eleven,
+  .container .offset-by-twelve,
+  .container .offset-by-thirteen,
+  .container .offset-by-fourteen,
+  .container .offset-by-fifteen {
+    padding-left: 0;
+  }
+
+  /* Alpha OR Omega */
+  .container .one.column.alpha,
+  .container .one.columns.alpha,
+  .container .one.column.omega,
+  .container .one.columns.omega,
+  .container .two.columns.alpha,
+  .container .two.columns.omega,
+  .container .three.columns.alpha,
+  .container .three.columns.omega,
+  .container .four.columns.alpha
+  .container .four.columns.omega,
+  .container .five.columns.alpha,
+  .container .five.columns.omega,
+  .container .six.columns.alpha,
+  .container .six.columns.omega,
+  .container .seven.columns.alpha,
+  .container .seven.columns.omega,
+  .container .eight.columns.alpha,
+  .container .eight.columns.omega,
+  .container .nine.columns.alpha,
+  .container .nine.columns.omega,
+  .container .ten.columns.alpha,
+  .container .ten.columns.omega,
+  .container .eleven.columns.alpha,
+  .container .eleven.columns.omega,
+  .container .twelve.columns.alpha,
+  .container .twelve.columns.omega,
+  .container .thirteen.columns.alpha,
+  .container .thirteen.columns.omega,
+  .container .fourteen.columns.alpha,
+  .container .fourteen.columns.omega,
+  .container .fifteen.columns.alpha,
+  .container .fifteen.columns.omega,
+  .container .sixteen.columns.alpha,
+  .container .sixteen.columns.omega,
+  .container .one-third.column.alpha,
+  .container .one-third.column.omega,
+  .container .two-thirds.column.alpha,
+  .container .two-thirds.column.omega {
+    width: $skeletonWidth - $skeletonGap/2;
+  }
+
+  /* Alpha AND Omega */
+  .container .one.column.alpha.omega,
+  .container .one.columns.alpha.omega,
+  .container .two.columns.alpha.omega,
+  .container .three.columns.alpha.omega,
+  .container .four.columns.alpha.omega,
+  .container .five.columns.alpha.omega,
+  .container .six.columns.alpha.omega,
+  .container .seven.columns.alpha.omega,
+  .container .eight.columns.alpha.omega,
+  .container .nine.columns.alpha.omega,
+  .container .ten.columns.alpha.omega,
+  .container .eleven.columns.alpha.omega,
+  .container .twelve.columns.alpha.omega,
+  .container .thirteen.columns.alpha.omega,
+  .container .fourteen.columns.alpha.omega,
+  .container .fifteen.columns.alpha.omega,
+  .container .sixteen.columns.alpha.omega,
+  .container .one-third.column.alpha.omega,
+  .container .two-thirds.column.alpha.omega {
+    width: $skeletonWidth
+  }
+}
+
+
+/* #Clearing
+================================================== */
+
+/* Self Clearing Goodness */
+.container:after {
+  content: "\0020";
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+
+/* Use clearfix class on parent to clear nested columns,
+or wrap each row of columns in a <div class="row"> */
+.clearfix:before,
+.clearfix:after,
+.row:before,
+.row:after {
+  content: '\0020';
+  display: block;
+  overflow: hidden;
+  visibility: hidden;
+  width: 0;
+  height: 0;
+}
+
+.row:after,
+.clearfix:after {
+  clear: both;
+}
+
+.row,
+.clearfix {
+  zoom: 1;
+}
+
+/* You can also use a <br class="clear" /> to clear columns */
+.clear {
+  clear: both;
+  display: block;
+  overflow: hidden;
+  visibility: hidden;
+  width: 0;
+  height: 0;
+}

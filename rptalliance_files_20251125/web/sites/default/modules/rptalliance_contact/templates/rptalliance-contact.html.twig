@@ -1,0 +1,7 @@
+<h1>{{ 'This is the message received from the contact form' | t }}</h1>
+
+{% for value in values %}
+  <p>
+    {{ value.label }}: {{ value.value }}
+  </p>
+{% endfor %}

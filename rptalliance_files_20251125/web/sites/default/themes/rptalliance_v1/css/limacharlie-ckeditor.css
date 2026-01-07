@@ -1,0 +1,22 @@
+/* Show style in CMS (WYSIWYG) */
+a:not(.button) {
+  color: #131313;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background-color: #131313;
+  color: #EFEFEE;
+  text-decoration: none;
+}
+
+.button.green {
+  background-color: #2DD239;
+  color: #131313;
+}
